@@ -404,3 +404,18 @@ html,body{overflow-x:hidden;max-width:100vw}
 /* الإيموجي في الشاشات الجديدة لازم ياخد خط الإيموجي */
 .pflag,.pav2,.pchip,.psiege i,.popt b,.preport{font-family:"NotoEmoji","Amiri",serif}
 .pchip,.psiege .pshint,.psiege .pslab,.pres .pname{font-family:"NotoEmoji","IBM Plex Sans Arabic",var(--ui)}
+
+/* ---------- لوحات الردهة ---------- */
+.plist2{display:flex;flex-direction:column;gap:.5rem}
+.prow2{display:flex;align-items:center;gap:.6rem;height:2.8rem;padding:0 .8rem;border-radius:.55rem;
+  background:linear-gradient(#FFFDF4,#F3E3C4);border:2px solid #78350F;box-shadow:0 2px 0 #B98A4E;
+  transition:transform .18s var(--ease),filter .2s var(--ease)}
+.prow2:hover{transform:translateY(-1px);filter:brightness(1.03)}
+.prow2 .pico{font-family:"NotoEmoji","Amiri",serif;font-size:1.1rem}
+.prow2 .plab{font-size:.92rem;font-weight:800;color:#292524}
+.prow2 .pvl{margin-inline-start:auto;font-family:var(--mono2);font-size:.9rem;font-weight:900;color:#7C2D12}
+.pnote{font-size:.8rem;font-weight:700;color:#57534E;text-align:center;margin:.1rem 0 .2rem}
+@media(max-width:560px){
+  .prow2{height:3rem}
+  .prow2 .plab{font-size:.95rem}
+}

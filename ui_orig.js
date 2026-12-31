@@ -60,11 +60,11 @@ function arenaShell(body,stageLine,clock){
   const num=v=>String(v).replace(/\B(?=(\d{3})+(?!\d))/g,',');
   return '<div class="arena">'
    + '<header class="atop">'
-   +   pcard('blue','🛡️','أنت',num(S.score.you),true)
+   +   pcard('blue','🛡️',nameOf('you'),num(S.score.you),true)
    +   '<div class="abrand">سيف النماذج الاسترشادية</div>'
    +   '<div class="aright">'
-   +     pcard('g','🏹','زينب',num(S.score.a),false)
-   +     pcard('r','🦅','لي',num(S.score.b),false)
+   +     pcard('r','🏹',nameOf('a'),num(S.score.a),false)
+   +     pcard('g','🦅',nameOf('b'),num(S.score.b),false)
    +     '<div class="atools">'
    +       '<button class="dbtn cancel">👑 إلغاء ملكي</button>'
    +       '<button class="dbtn on">🎵</button><button class="dbtn on">🎙️</button>'
@@ -91,7 +91,7 @@ window.menu=function(){
     c.onclick=()=>{
       const go=c.dataset.go;
       if(go==='play'){G().newGame();showEstimation();return;}
-      G().panel(go);
+      if(window.showPanel)window.showPanel(go); else G().panel(go);
     };
   });
   const ex=document.querySelector('.dbtn.exit');
@@ -306,6 +306,46 @@ window.showResult=function(r){
     'المرحلة 5: النتيجة — ملكية الأقاليم اتغيّرت',20);
   const nx=document.querySelector('#pnext');
   if(nx)nx.onclick=()=>{ try{ window.showMap('you'); }catch(e){} };
+};
+
+
+/* ---------- لوحات: المتجر / قلعتي / الرواق / الترتيب / عشيرة ---------- */
+const PANELS={
+  castle:{t:'قلعتي',ico:'🏰',sub:'قلعتك في مصر — ٣ حصون',
+    rows:[['🏯','القلعة','مصر'],['🛡️','الحصون','٣'],['🗺️','الأراضي','١'],['⚔️','الضربات المحتملة','٣']],
+    note:'كل ضربة صح من الخصم تهدم حصنًا، والقلعة تسقط بعد ٣ ضربات وتضم أراضيها لمن أسقطها.'},
+  store:{t:'المتجر',ico:'🦜',sub:'الأدوات تُشترى بالذهب',
+    rows:[['⚖️','٥٠:٥٠','٢٠٠ ذهب'],['🧙','استشارة الحكيم','٢٥٠ ذهب'],['⏳','تجميد الوقت','١٥٠ ذهب'],
+          ['🔭','المنظار الفلكى','٣٠٠ ذهب'],['♟️','مناورة','٤٠٠ ذهب']],
+    note:'رصيدك الحالي ١٬٢٥٠ ذهب.'},
+  hall:{t:'الرواق',ico:'🏆',sub:'أوسمة وبطولات تُفتح مع تقدمك',
+    rows:[['🗺️','أول ضم إقليم','مفتوح'],['🏰','أول قلعة تسقطها','مفتوح'],['🎯','٣ إجابات صح متتالية','مقفول'],
+          ['👑','الفوز بمعركة كاملة','مقفول']],
+    note:'الأوسمة بتتفتح تلقائيًا مع كل إنجاز.'},
+  rank:{t:'الترتيب',ico:'🥇',sub:'أفضل اللاعبين بالنقاط',
+    rows:[['🥇','فارس المعرفة','٢٬٢٠٠'],['🥈','الروم','١٬٨٠٠'],['🥉','أنت','١٬٦٠٠']],
+    note:'الترتيب بيتحدّث بعد كل جولة.'},
+  clan:{t:'عشيرة',ico:'🚩',sub:'عشيرة فرسان المعرفة',
+    rows:[['👥','الأعضاء','١'],['🎖️','الرتبة','قائد'],['🎁','جوائز الأسبوع','—']],
+    note:'انضم للعشيرة لتفوز بجوائز جماعية.'}
+};
+window.showPanel=function(kind){
+  const P=PANELS[kind]; if(!P)return;
+  let back=''; try{ back='<div class="estback" aria-hidden="true">'+G().mapSVG()+'</div>'; }catch(e){}
+  document.querySelector('#app').innerHTML=arenaShell(back||'<div style="flex:1"></div>',
+      'الردهة — '+P.t,20)
+   + '<div class="estov" id="estov"><div class="parch">'
+   + head(P.t,P.sub,P.ico)
+   + '<div class="pq"><h3>'+P.t+'</h3></div>'
+   + '<div class="pest"><div class="plist2">'
+   + P.rows.map(r=>'<div class="prow2"><span class="pico">'+r[0]+'</span><span class="plab">'+r[1]+'</span>'
+       +'<span class="pvl">'+r[2]+'</span></div>').join('')
+   + '</div><p class="pnote">'+P.note+'</p>'
+   + '<div class="pfoot2"><button class="psub" id="pback">رجوع للردهة</button></div>'
+   + '</div></div></div>';
+  const b=document.querySelector('#pback'); if(b)b.onclick=()=>menu();
+  const ex=document.querySelector('.dbtn.exit');
+  if(ex)ex.onclick=()=>{ if(confirm('ترجع لصفحة البداية؟')) menu(); };
 };
 
 /* إعادة رسم الردهة بعد تجاوز الدوال القديمة */
