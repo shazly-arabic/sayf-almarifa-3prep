@@ -48,7 +48,7 @@ let VIEW={k:1,x:0,y:0},DRAG=null,DRAGGED=false;
 function mapSVG(){
   const placed=[];
   T.filter(t=>t.castle).forEach(t=>{placed.push([t.cx-30,t.cy-48,t.cx+30,t.cy+4]);});
-  const cands=T.filter(t=>t.big||t.castle).slice().sort((a,b)=>((b.a||0)-(a.a||0))).slice(0,9);
+  const cands=T.filter(t=>t.big||t.castle).slice().sort((a,b)=>((b.a||0)-(a.a||0))).slice(0,5);
   const LAB={};
   cands.forEach(t=>{
     const off=LABEL_OFF[t.n]||[0,0];
@@ -65,7 +65,7 @@ function mapSVG(){
     const lab=LAB[t.id];
     return '<g class="rgn'+(can?' can':'')+(t.owner?' own-'+t.owner:'')+'" data-t="'+t.id+'">'
       + '<path d="'+t.d+'" fill="url(#pLand)" stroke="#5B3A18" stroke-width="2"/>'
-      + (own?'<path d="'+t.d+'" fill="'+own+'" opacity=".78"/><path d="'+t.d+'" fill="none" stroke="'+own+'" stroke-width="3"/>':'')
+      + (own?'<path d="'+t.d+'" fill="'+own+'" opacity=".78"/><path d="'+t.d+'" fill="none" stroke="'+own+'" stroke-width="6"/>':'')
       + (can?'<path d="'+t.d+'" fill="#fff" opacity=".10"/>':'')
       + (t.castle?'<g transform="translate('+t.cx+','+(t.cy-18*(1.8/VIEW.k))+')" scale="1"><g transform="scale('+(1.8/VIEW.k).toFixed(2)+')"><circle r="20" fill="rgba(232,196,111,.25)" stroke="rgba(232,196,111,.7)" stroke-width="2"/><path d="M-9 11V-7h5v4h4v-4h5v4h4v-4h5V11z" fill="#2B1B0C" stroke="#FFE9B0" stroke-width="1.8" stroke-linejoin="round"/><rect x="-2.5" y="3" width="5" height="8" fill="#FFE9B0"/></g></g>':'')
       + (lab?'<text class="rgn-n" x="'+lab[0]+'" y="'+lab[1]+'">'+t.n+'</text>':'')
@@ -233,7 +233,7 @@ function render(){
    +   '<span class="lg"><i class="sw own" style="background:'+COL.you+'"></i>أنت</span><span class="lg"><i class="sw own" style="background:'+COL.a+'"></i>الروم</span><span class="lg"><i class="sw own" style="background:'+COL.b+'"></i>الفرس</span></div>'
    + '</div>'
    + '<div class="scores">'
-   +   shown.map(p=>'<span class="sc" style="--c:'+COL[p]+'"><b>'+nameOf(p)+'</b><i><b class="scn">'+ar(S.score[p])+'</b> نقطة</i></span>').join('')
+   +   shown.map(p=>'<span class="sc" style="--c:'+COL[p]+'"><b>'+nameOf(p)+'</b><i>النقاط: <b class="scn">'+String(S.score[p])+'</b></i></span>').join('')
    + '</div>'
    + '<div class="log" id="log">'+S.log.slice(-3).map(l=>'<p>'+l+'</p>').join('')+'</div>'
    + '<p class="hint">'+((MODE==='2p')?('دور '+nameOf(S.turn)+' — '):'')+(S.phase==='expand'?'دوس على أرض فاضية واجاوب صح عشان تضمها':'دوس على إقليم تابع للخصم وهاجمه — القلعة بتقع بعد ٣ إجابات صح')+'</p>';
