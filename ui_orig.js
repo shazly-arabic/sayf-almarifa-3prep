@@ -10,12 +10,12 @@ const ar=v=>G().ar(v), rnd=v=>G().rnd(v), nameOf=v=>G().nameOf(v), say=v=>G().sa
 
 function dashHTML(){
   const cards=[
-    ['play','lbattle','⚔️','إبدأ المعركة ✨','gold'],
-    ['store','lshop','🦜 📦','المتجر','brown'],
     ['castle','lcastle','🏰','قلعتي','slate'],
-    ['clan','lclan','<span class="cnum">1</span>🚩','عشيرة','red'],
+    ['store','lshop','🦜 📦','المتجر','brown'],
+    ['play','lbattle','⚔️','إبدأ المعركة ✨','gold'],
+    ['hall','lhall','🪖 🛡️ 🏆','الرواق','blue'],
     ['rank','lrank','🥇 🥈 🥉','الترتيب','amber'],
-    ['hall','lhall','🪖 🛡️ 🏆','الرواق','blue']
+    ['clan','lclan','<span class="cnum">1</span>🚩','عشيرة','red']
   ];
   const chips=[['🔨','المطرقة','5'],['👥','مشاورة','5'],['🔭','المنظار','5'],['⏳','تجميد','4'],['🏹','الرماة','6']];
   return '<div class="dash">'
@@ -50,20 +50,37 @@ function dashHTML(){
    + '</div>';
 }
 
+function pcard(cls,ava,name,score,active){
+  return '<div class="apcard '+cls+(active?' on':'')+'"><span class="ava">'+ava+'</span>'
+   +'<span class="pmeta"><span class="pn">'+name+'</span>'
+   +'<span class="ps">'+score+'</span></span></div>';
+}
 function arenaShell(body,stageLine,clock){
+  const S=G().S||{score:{you:2200,a:1800,b:1600}};
+  const num=v=>String(v).replace(/\B(?=(\d{3})+(?!\d))/g,',');
   return '<div class="arena">'
    + '<header class="atop">'
-   +   '<div class="apcard"><span class="ava">🛡️</span><span class="pmeta"><span class="pn">أنت</span><span class="ps">'+ar(G().S?G().S.score.you:0)+'</span></span></div>'
+   +   pcard('blue','🛡️','أنت',num(S.score.you),true)
    +   '<div class="abrand">سيف النماذج الاسترشادية</div>'
-   +   '<div class="atools"><div class="apcard g"><span class="ava">🏹</span><span class="pmeta"><span class="pn">زينب</span><span class="ps">'+ar(G().S?G().S.score.a:0)+'</span></span></div>'
-   +    '<div class="apcard r"><span class="ava">🦅</span><span class="pmeta"><span class="pn">لي</span><span class="ps">'+ar(G().S?G().S.score.b:0)+'</span></span></div></div>'
+   +   '<div class="aright">'
+   +     pcard('g','🏹','زينب',num(S.score.a),false)
+   +     pcard('r','🦅','لي',num(S.score.b),false)
+   +     '<div class="atools">'
+   +       '<button class="dbtn cancel">👑 إلغاء ملكي</button>'
+   +       '<button class="dbtn on">🎵</button><button class="dbtn on">🎙️</button>'
+   +       '<button class="dbtn exit">🚪 خروج</button>'
+   +     '</div>'
+   +     '<span class="beta">BETA</span>'
+   +   '</div>'
    + '</header>'
-   + '<div class="astage"><b id="estsec">'+ar(clock)+' ⏱️</b><span>'+stageLine+'</span></div>'
+   + '<div class="astage"><b id="estsec">'+ar(clock)+' ⏳</b><span>'+stageLine+'</span>'
+   +   '<span class="atick">المرحلة 0: تأسيس القلاع</span></div>'
    + body
    + '<footer class="adock">'
+   +   [['🔨','المطرقة','حذف خيارين','5'],['👥','مشاورة','رأي الجمهور','5'],['🔭','المنظار','كشف النطاق','5'],['⏳','تجميد الوقت','+10 ثوان','4']]
+       .map(c=>'<span class="adk2"><i class="ab">+99</i><i class="ai">'+c[0]+'</i>'
+        +'<span class="am"><strong>'+c[1]+'</strong><small>'+c[2]+'</small></span><i class="aq">'+c[3]+'</i></span>').join('')
    +   '<span class="adk">⛺ بيت المعركة المباشر</span>'
-   +   [['🔨','المطرقة','5'],['👥','مشاورة','5'],['🔭','المنظار','5'],['⏳','تجميد','4'],['🏹','الرماة','6']]
-       .map(c=>'<span class="dchip"><i class="cb">+99</i><i class="ci">'+c[0]+'</i><i class="ct">'+c[1]+'</i><i class="cq">'+c[2]+'</i></span>').join('')
    + '</footer>'
    + '</div>';
 }
@@ -115,7 +132,9 @@ window.showEstimation=function(){
    +     '<div class="pmotto"><span class="pribbon">معرفة و استراتيجية</span>'
    +     '<span class="pmsub">حارب بذهنك. قهر بمعرفتك</span></div></div>'
    + '</div></div></div>';
-  $('#app').innerHTML=arenaShell('<div style="flex:1"></div>','المرحلة الأولى: أجب بدقة على السؤال التقديري لتفوز بأسبقية اختيار مواقع قلاعك وعاصمتك',20)+card;
+  let back='';
+  try{ if(G().mapSVG) back='<div class="estback" aria-hidden="true">'+G().mapSVG()+'</div>'; }catch(e){}
+  $('#app').innerHTML=arenaShell(back||'<div style="flex:1"></div>','المرحلة الأولى: أجب بدقة على السؤال التقديري لتفوز بأسبقية اختيار مواقع قلاعك وعاصمتك',20)+card;
   $('#estok').onclick=()=>estSubmit();
   $('#estin').addEventListener('keydown',e=>{if(e.key==='Enter')estSubmit();});
   setTimeout(()=>{try{$('#estin').focus();}catch(e){}},250);

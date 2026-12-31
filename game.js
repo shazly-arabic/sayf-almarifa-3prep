@@ -513,7 +513,7 @@ function menu(){
 
 /* تصدير الدوال الداخلية لملف الواجهة المطابقة للأصل */
 window.__G={newGame:newGame,showEstimation:showEstimation,beginPlay:beginPlay,panel:panel,say:say,log:log,
-  toNum:toNum,ar:ar,rnd:rnd,nameOf:nameOf,render:render,
+  toNum:toNum,ar:ar,rnd:rnd,nameOf:nameOf,render:render,mapSVG:mapSVG,
   get S(){return S},get MODE(){return MODE},get T(){return T},get EST(){return EST},set EST(v){EST=v}};
 document.addEventListener('DOMContentLoaded',menu);
 })();

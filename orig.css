@@ -228,3 +228,102 @@ html,body{overflow-x:hidden;max-width:100vw}
   .dgold button{font-size:.55rem;padding:.15rem .3rem}
   .spill{height:1.7rem;padding:.25rem .6rem;font-size:.62rem}
 }
+/* ---------- هيدر الساحة بمقاسات الأصل ---------- */
+.atop{height:3.53rem;padding:0 .8rem;background:linear-gradient(#3D2412,#201006 60%,#120703);
+  box-shadow:0 4px 15px rgba(0,0,0,.8)}
+.apcard{display:flex;align-items:center;gap:.47rem;height:3.53rem;padding:.24rem .61rem;border-radius:.47rem;
+  border:2px solid #FACC15;background:linear-gradient(#1E3A8A,#0F172A);box-shadow:0 0 15px rgba(250,204,21,.55)}
+.apcard.g{background:linear-gradient(#14532D,#052E16);border-color:#4ADE80;box-shadow:0 0 12px rgba(74,222,128,.35)}
+.apcard.r{background:linear-gradient(#7F1D1D,#450A0A);border-color:#F87171;box-shadow:0 0 12px rgba(248,113,113,.35)}
+.apcard .ava{width:2.06rem;height:2.06rem;display:grid;place-items:center;border-radius:.35rem;font-size:1.22rem;
+  background:#0F0703;border:1px solid rgba(255,255,255,.2)}
+.apcard .pmeta{display:flex;flex-direction:column;line-height:1.2}
+.apcard .pn{font-size:.71rem;font-weight:800;color:#fff;white-space:nowrap}
+.apcard .ps{font-family:var(--mono2);font-size:.83rem;font-weight:900;color:#FEF08A}
+.abrand{font-size:1.46rem;font-weight:900;font-family:"NotoEmoji","IBM Plex Sans Arabic",var(--ui);
+  background:linear-gradient(#FEF08A,#FACC15,#B45309);-webkit-background-clip:text;background-clip:text;color:transparent;
+  text-shadow:0 1px 0 rgba(0,0,0,.5)}
+.aright{display:flex;align-items:center;gap:.5rem}
+.atools{display:flex;align-items:center;gap:.35rem}
+.dbtn.cancel{background:linear-gradient(#7C2D12,#431407);border-color:#CA8A04;color:#FDE68A}
+.beta{background:#DC2626;border:1px solid #FECACA;border-radius:.24rem;color:#fff;
+  font-family:var(--mono2);font-size:.61rem;font-weight:900;padding:.19rem .42rem}
+.astage{height:1.53rem;background:#140903;color:#FDE047;font-size:.73rem;font-weight:700;
+  display:flex;align-items:center;gap:.6rem;padding:0 .8rem;border-bottom:1px solid #5C3517}
+.astage b{background:#991B1B;border-radius:.24rem;color:#fff;font-family:var(--mono2);font-size:.7rem;
+  font-weight:900;padding:.09rem .47rem;display:inline-flex;align-items:center;gap:.2rem}
+.atick{margin-inline-start:auto;background:#4A2810;border:1px solid #CA8A04;border-radius:.24rem;
+  font-size:.68rem;font-weight:800;color:#FDE68A;padding:.09rem .47rem}
+/* الدوك السفلي بمقاسات الأصل */
+.adock{height:3.53rem;padding:0 .8rem;gap:1.1rem;background:linear-gradient(#2B1709,#170D06);border-top:3px solid #78350F}
+.adk2{position:relative;display:flex;align-items:center;gap:.42rem;height:2.82rem;padding:.24rem .61rem;
+  border-radius:.59rem;border:1px solid #854D0E;background:linear-gradient(#3D2412,#1F0F04)}
+.adk2 .ab{position:absolute;top:-.35rem;inset-inline-start:-.3rem;background:#DC2626;border:1px solid #FEF08A;
+  border-radius:99px;color:#fff;font-family:var(--mono2);font-size:.55rem;font-weight:900;padding:0 .33rem;font-style:normal}
+.adk2 .ai{font-size:1.05rem;font-style:normal}
+.adk2 .am{display:flex;flex-direction:column;line-height:1.15}
+.adk2 .am strong{font-size:.71rem;font-weight:900;color:#FEF08A}
+.adk2 .am small{font-size:.58rem;color:#A8A29E}
+.adk2 .aq{font-family:var(--mono2);font-size:.72rem;font-weight:900;color:#fff;font-style:normal}
+.adk{background:#0F2A16;border:1px solid #22C55E;border-radius:99px;color:#BBF7D0;font-size:.66rem;
+  font-weight:800;padding:.19rem .6rem}
+@media(max-width:560px){
+  .atop{height:auto;min-height:2.9rem;padding:.2rem .45rem;gap:.3rem}
+  .apcard{height:2.4rem;padding:.15rem .3rem;gap:.25rem;border-width:1.5px}
+  .apcard .ava{width:1.45rem;height:1.45rem;font-size:.85rem}
+  .apcard .pn{font-size:.55rem}.apcard .ps{font-size:.62rem}
+  .abrand{font-size:.9rem}
+  .atools .dbtn{height:1.4rem;min-width:1.4rem;font-size:0;padding:0 .25rem}
+  .atools .dbtn.cancel{font-size:.5rem}
+  .atools .dbtn.on:nth-of-type(2)::after{content:"🎵";font-size:.65rem}
+  .atools .dbtn.on:nth-of-type(3)::after{content:"🎙️";font-size:.65rem}
+  .atools .dbtn.exit::after{content:"🚪";font-size:.65rem}
+  .beta{display:none}
+  .astage{font-size:.6rem;height:auto;min-height:1.3rem;padding:.15rem .45rem;flex-wrap:wrap;gap:.3rem}
+  .atick{display:none}
+  .adock{height:auto;min-height:2.9rem;gap:.35rem;padding:.25rem .35rem;flex-wrap:nowrap;overflow-x:auto}
+  .adk2{height:2.2rem;padding:.15rem .3rem;gap:.25rem}
+  .adk2 .am small{display:none}
+  .adk2 .am strong{font-size:.55rem}
+  .adk{display:none}
+  .dstage{align-content:stretch;grid-auto-rows:minmax(0,1fr)}
+  .lcard{min-height:0}
+}
+@media(max-width:560px){
+  .abrand{font-size:.72rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:6.5rem}
+  .aright{gap:.25rem}
+  .apcard{padding:.12rem .25rem;gap:.2rem}
+  .apcard .ava{width:1.2rem;height:1.2rem;font-size:.7rem}
+  .apcard .pn{font-size:.48rem}.apcard .ps{font-size:.55rem}
+  .atools .dbtn.cancel{font-size:0}
+  .atools .dbtn.cancel::after{content:"👑";font-size:.62rem}
+  .parch{width:100%;max-width:100%}
+  .pmeta{padding-inline-start:1.6rem;gap:.35rem;flex-wrap:wrap}
+  .pflag{width:1.5rem;height:1.8rem;font-size:.7rem}
+  .ptag{font-size:.6rem;padding:.1rem .4rem}
+  .ptarget{font-size:.6rem}
+  .pq h3{font-size:.95rem}
+  .prow{flex-wrap:wrap}
+  .pin{flex:1 1 100%;order:1;height:2.4rem;font-size:.95rem}
+  .psub{order:2;flex:1;height:2.4rem;font-size:.78rem;justify-content:center;padding:0 .5rem}
+  .ptel{order:3;height:2.4rem;padding:0 .45rem;gap:.3rem}
+  .ptel .tmeta{display:none}
+  .pbar2{height:2.6rem;gap:.35rem;padding:.2rem .3rem}
+  .pbar2 .pav{width:1.8rem;height:1.8rem;font-size:.9rem}
+  .pbar2 .ptime{font-size:.6rem;padding:.1rem .35rem}
+  .pbar2 .pmain{height:1.9rem;font-size:.95rem;padding:0 .5rem}
+  .pfoot{height:auto;gap:.4rem}
+  .pmascot{font-size:2.2rem}
+  .pmotto{padding:.2rem .8rem}
+  .pribbon{font-size:.65rem;padding:.05rem .5rem}
+  .pmsub{font-size:.55rem}
+}
+@media(max-width:560px){.abrand{display:none}}
+
+/* خلفية الخريطة خلف شاشة التقدير حتى لا تبقى فراغات */
+.estback{flex:1;min-height:0;position:relative;overflow:hidden;
+  background:radial-gradient(circle at 50% 42%,#3A2513,#22140A 55%,#150C05 100%)}
+.estback svg.map{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;
+  opacity:.17;filter:blur(3px) sepia(.7) saturate(.6)}
+.estback .rgn-n{font-size:15px}
+@media(max-width:560px){.estback{opacity:.75}}
