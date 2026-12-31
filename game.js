@@ -331,6 +331,101 @@ function endScreen(win){
 }
 
 /* ---------- البداية ---------- */
+
+/* ===== السؤال التقديري: أسبقية اختيار القلاع ===== */
+const ESTCOL={you:'#3F6FA8',a:'#4E9A6B',b:'#B84A4A'};
+let EST=null;
+function toNum(s){
+  s=String(s||'').replace(/[\u0660-\u0669]/g,d=>String(d.charCodeAt(0)-0x0660)).replace(/[\u06F0-\u06F9]/g,d=>String(d.charCodeAt(0)-0x06F0));
+  s=s.replace(/[^\d]/g,'');
+  return s?parseInt(s,10):0;
+}
+function showEstimation(){
+  const bank=window.ESTBANK||[];
+  if(!bank.length){beginPlay('you');return;}
+  const q=bank[rnd(bank.length)];
+  const seats=(MODE==='2p')?['you','a']:['you','a','b'];
+  const humans=(MODE==='2p')?['you','a']:['you'];
+  EST={q:q,seats:seats,humans:humans,hi:0,g:{},left:20,timer:null,done:false};
+  render();
+  const ov=el('div','estov');ov.id='estov';
+  ov.innerHTML=''
+   +'<div class="esttop"><b id="estsec">'+ar(20)+'</b><span>المرحلة الأولى: أجب بدقة على السؤال التقديري لتفوز بأسبقية اختيار مواقع قلاعك وعاصمتك</span></div>'
+   +'<div class="estcard">'
+   + '<div class="esthead"><b>توزيع القلاع والأقاليم</b><span class="estpill">سؤال التقديري</span></div>'
+   + '<p class="estq">'+q.q+'</p>'
+   + '<div class="esttrack"><i id="estfill"></i></div>'
+   + '<div class="estrow"><input id="estin" inputmode="numeric" autocomplete="off" placeholder="اكتب رقمك التقديري مثل: ١٩٩١"><button class="estbtn" id="estok">تأكيد الإجابة</button></div>'
+   + '<div class="estwho" id="estwho">'+(humans.length>1?('دور '+nameOf(humans[0])):'')+'</div>'
+   + '<div class="estbars">'+seats.map(p=>'<div class="estbar" data-p="'+p+'" style="--c:'+ESTCOL[p]+'"><i></i><span class="q3">???</span><em>🏰</em></div>').join('')+'</div>'
+   + '<div class="estfoot"><span class="estpill2">معرفة واستراتيجية</span><i>الأقرب للرقم الصحيح يختار أرضه الأول</i></div>'
+   + '</div>';
+  $('#app').appendChild(ov);
+  $('#estok').onclick=()=>estSubmit();
+  $('#estin').addEventListener('keydown',e=>{if(e.key==='Enter')estSubmit();});
+  setTimeout(()=>{try{$('#estin').focus();}catch(e){}},250);
+  EST.timer=setInterval(()=>{
+    EST.left--;
+    const s=$('#estsec'),f=$('#estfill');
+    if(s)s.textContent=ar(Math.max(0,EST.left));
+    if(f)f.style.width=Math.min(100,(20-EST.left)/20*100)+'%';
+    if(EST.left<=0){clearInterval(EST.timer);estSubmit();}
+  },1000);
+  say('السؤال التقديري: '+q.q);
+}
+function estSubmit(){
+  if(!EST||EST.done)return;
+  const who=EST.humans[EST.hi];
+  const v=toNum($('#estin')?$('#estin').value:'');
+  EST.g[who]=v>0?v:0;
+  EST.hi++;
+  if(EST.hi<EST.humans.length){
+    $('#estin').value='';
+    const w=$('#estwho');if(w)w.textContent='دور '+nameOf(EST.humans[EST.hi])+' — اكتب رقمك من غير ما تشوف رقم اللي قبلك';
+    try{$('#estin').focus();}catch(e){}
+    return;
+  }
+  finishEst();
+}
+function finishEst(){
+  EST.done=true;clearInterval(EST.timer);
+  const q=EST.q;
+  const spread=[0.35,0.5,0.65,0.8,1.25,1.45,1.6];
+  EST.seats.forEach(p=>{
+    if(EST.g[p]==null||!EST.g[p]){
+      const f=spread[rnd(spread.length)]+(Math.random()*0.16-0.08);
+      EST.g[p]=Math.max(1,Math.round(q.a*f));
+    }
+  });
+  const order=EST.seats.slice().sort((x,y)=>Math.abs(EST.g[x]-q.a)-Math.abs(EST.g[y]-q.a));
+  const i1=$('#estin'),b1=$('#estok');
+  if(i1)i1.disabled=true;if(b1)b1.disabled=true;
+  order.forEach((p,i)=>setTimeout(()=>{
+    const bar=document.querySelector('.estbar[data-p="'+p+'"]');
+    if(bar){
+      bar.querySelector('.q3').textContent=ar(EST.g[p]);
+      const near=Math.max(0,1-Math.abs(EST.g[p]-q.a)/Math.max(1,q.a));
+      bar.querySelector('i').style.width=Math.round(12+near*88)+'%';
+      if(i===0)bar.classList.add('win');
+    }
+    const w=$('#estwho');
+    if(i===0&&w)w.textContent='الأسبقية: '+nameOf(p)+' — الرقم الصحيح '+ar(q.a)+' '+q.u;
+    if(i>0)playSfx('sah');
+  },500+i*620));
+  setTimeout(()=>{
+    const ov=$('#estov');if(ov)ov.remove();
+    beginPlay(order[0]);
+  },500+order.length*620+1400);
+}
+function beginPlay(winner){
+  render();
+  if(winner==='you'){log('الأسبقية لك — اختار أرضك الأول');S.turn='you';render();say('الأسبقية لك، اختار أرضك');return;}
+  log('الأسبقية: '+nameOf(winner));
+  if(MODE==='2p'){S.turn='a';render();return;}
+  S.turn=winner;
+  setTimeout(()=>{botTurn(winner,()=>{S.turn='you';render();});},700);
+}
+
 function menu(){
   $('#app').innerHTML='<div class="menu">'
    + '<div class="crest"><svg viewBox="0 0 24 24" width="64" height="64" fill="none" stroke="#E8C46F" stroke-width="1.6" stroke-linecap="round"><path d="M4 4l10 10M14 4L4 14M16 18l4 4M20 18l-4 4"/></svg></div>'
@@ -343,13 +438,13 @@ function menu(){
    + '</div>'
    + '<div class="modes"><button class="mode on" id="mBot">ضد البوت</button><button class="mode" id="m2p">لاعبين على نفس التليفون</button></div>'
    + '<button class="play" id="start">ابدأ المعركة</button>'
-   + '<p class="tiny">'+ar((window.QBANK||[]).length)+' سؤال من نماذج تالتة إعدادي · إجاباتها النموذجية من البنك</p>'
+   + '<p class="tiny">'+ar((window.QBANK||[]).length)+' سؤال من نماذج تالتة إعدادي · '+ar((window.ESTBANK||[]).length)+' سؤال تقديري موثّق</p>'
    + '</div>';
   const mB=$('#mBot'),m2=$('#m2p');
   const paint=()=>{mB.classList.toggle('on',MODE==='bot');m2.classList.toggle('on',MODE==='2p');};
   mB.onclick=()=>{MODE='bot';paint();};
   m2.onclick=()=>{MODE='2p';paint();};
-  $('#start').onclick=()=>{newGame();render();say('ابدأ المعركة، ووريهم قوتك');};
+  $('#start').onclick=()=>{newGame();showEstimation();};
 }
 document.addEventListener('DOMContentLoaded',menu);
 })();
