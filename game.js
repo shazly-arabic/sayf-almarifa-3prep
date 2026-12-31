@@ -78,7 +78,7 @@ function renderQuestion(){
   const opts=q.o.map((o,i)=>'<button class="opt" data-i="'+i+'"><b>'+['أ','ب','جـ','د'][i]+'</b><span>'+o+'</span></button>').join('');
   const m=$('#modal');
   m.innerHTML='<div class="qbox">'
-   + '<div class="qtop"><span class="qtag">'+(QA.mode==='attack'?'⚔️ سؤال معركة':'🚩 سؤال توسّع')+'</span>'
+   + '<div class="qtop"><span class="qtag">'+(QA.terr?('إقليم '+QA.terr.n):'سؤال')+'</span>'
    +   '<span class="qtime-wrap">⏱ <b id="qtime">'+ar(QA.left)+'</b></span></div>'
    + '<div class="qbar" id="qbar"><i style="width:'+(QA.left/15*100)+'%"></i></div>'
    + '<p class="qtext">'+q.q+'</p>'
@@ -90,6 +90,8 @@ function renderQuestion(){
    + '</div></div>';
   m.hidden=false;
   m.querySelectorAll('.opt').forEach(b=>b.onclick=()=>resolve(+b.dataset.i));
+  const setPw=(id,k,lbl)=>{const b=$('#'+id);if(!b)return;if(S.power[k]){b.textContent=lbl+' · متاح';b.classList.add('on');}else{b.textContent=lbl+' · مستخدم';b.disabled=true;}};
+  setPw('pw50','fifty','٥٠:٥٠');setPw('pwsage','sage','استشارة الحكيم');setPw('pwfreeze','freeze','تجميد الوقت');
   $('#pw50').onclick=()=>usePower('fifty');
   $('#pwsage').onclick=()=>usePower('sage');
   $('#pwfreeze').onclick=()=>usePower('freeze');
@@ -168,21 +170,20 @@ function render(){
     return '<button class="'+cls+'" data-t="'+t.id+'" '+(canPick(t)?'':'disabled')+'>'
       + '<span class="tn">'+t.n+'</span>'
       + '<span class="tp">'+ar(t.pts)+'</span>'+hits
-      + (t.owner?'<span class="flag" style="background:'+COL[t.owner]+'"></span>':'')
+      + (t.owner?'<span class="flag" style="background:'+COL[t.owner]+'"></span><span class="own">'+NAMES[t.owner].replace('فارس المعرفة','أنت')+'</span>':'<span class="own free">فاضية</span>')
       + '</button>';
   }).join('');
   const pwr=['fifty','sage','freeze'].map(k=>{
     const lbl={fifty:'٥٠:٥٠',sage:'استشارة الحكيم',freeze:'تجميد الوقت'}[k];
-    return '<span class="pwchip'+(S.power[k]?'':' used')+'">'+lbl+'</span>';
+    return '<span class="pwchip'+(S.power[k]?'':' used')+'">'+lbl+(S.power[k]?' · متاح':' · خلص')+'</span>';
   }).join('');
+  const pbox=(p)=>'<div class="pbox'+(S.turn===p?' turn':'')+'" style="--c:'+COL[p]+'"><b>'+ar(S.score[p])+'</b><i>'+NAMES[p].replace('فارس المعرفة','أنت')+'</i></div>';
   $('#app').innerHTML=''
    + '<header class="hud">'
-   +   '<div class="me"><span class="shield">🛡️</span><div><b>'+NAMES.you+'</b><i>المستوى '+ar(1+Math.floor(S.score.you/500))+'</i></div></div>'
-   +   '<div class="hud-mid"><span class="stat">النقط <b>'+ar(S.score.you)+'</b></span>'
-   +     '<span class="stat">الجولة '+ar(S.round)+'</span>'
-   +     '<span class="stat">'+(S.phase==='expand'?'مرحلة التوسّع':'مرحلة الهجوم')+'</span></div>'
    +   '<button class="sound" id="snd">'+(voiceOn?'🔊':'🔇')+'</button>'
+   +   pbox('you')+pbox('a')+pbox('b')
    + '</header>'
+   + '<div class="phasebar"><span>'+(S.phase==='expand'?'مرحلة التوسّع':'مرحلة الهجوم')+'</span><b>الجولة '+ar(S.round)+'</b></div>'
    + '<div class="powers">'+pwr+'</div>'
    + '<div class="board">'+map+'</div>'
    + '<div class="scores">'
@@ -280,7 +281,7 @@ function endScreen(win){
    + '<h1>'+(win?'كسبت المعركة!':'خسرت الجولة')+'</h1>'
    + '<p class="end-sub">'+(win?'إمبراطوريتك بقت الأكبر في المنطقة':'الخصم كان أسرع… جرّب تاني')+'</p>'
    + '<div class="end-rows">'+['you','a','b'].map(p=>'<div class="end-row"><span style="color:'+COL[p]+'">'+NAMES[p]+'</span><b>'+ar(S.score[p])+' نقطة</b></div>').join('')+'</div>'
-   + '<p class="end-note">'+ar(T.filter(t=>t.owner==='you').length)+' إقليم تحت إيدك · '+ar(S.round)+' جولة</p>'
+   + '<p class="end-note">'+ar(T.filter(t=>t.owner==='you').length)+' إقليم · لعبت '+ar(S.round)+' جولة · مجموعك '+ar(S.score.you)+' نقطة</p>'
    + '<button class="play" id="again">العب تاني</button></div>';
   $('#again').onclick=()=>{newGame();render();};
 }
