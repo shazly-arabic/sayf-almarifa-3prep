@@ -202,7 +202,10 @@ function render(){
     return '<span class="pwchip'+(S.power[k]?'':' used')+'">'+lbl+(S.power[k]?' · متاح':' · خلص')+'</span>';
   }).join('');
   const shown=(MODE==='2p')?['you','a']:['you','a','b'];
-  const pbox=(p)=>'<div class="pbox'+(S.turn===p?' turn':'')+'" style="--c:'+COL[p]+'"><b>'+ar(S.score[p])+'</b><i>'+nameOf(p).replace('فارس المعرفة','أنت')+'</i></div>';
+  const pbox=(p)=>{const lands=T.filter(t=>t.owner===p).length;
+    return '<div class="pbox'+(S.turn===p?' turn':'')+'" style="--c:'+COL[p]+'">'
+      + '<div class="pb-top2"><b>'+nameOf(p).replace('فارس المعرفة','أنت')+'</b><span>'+ar(S.score[p])+'</span></div>'
+      + '<div class="pbar"><i style="width:'+Math.min(100,Math.round(lands/27*100))+'%"></i><span class="q3">'+(lands?ar(lands)+' إقليم':'???')+'</span><em>🏰</em></div></div>';};
   $('#app').innerHTML=''
    + '<header class="hud">'
    +   '<button class="sound" id="snd">'+(voiceOn?'🔊':'🔇')+'</button>'
