@@ -47,8 +47,7 @@ function buildLattice(){return null;}
 let VIEW={k:1.6,x:0,y:0},DRAG=null,DRAGGED=false;
 function mapSVG(){
   const placed=[];
-  T.filter(t=>t.castle).forEach(t=>{placed.push([t.cx-30,t.cy-48,t.cx+30,t.cy+4]);});
-  const cands=T.filter(t=>t.big||t.castle).slice().sort((a,b)=>((b.a||0)-(a.a||0))).slice(0,5);
+  const cands=T.slice().sort((a,b)=>((b.a||0)-(a.a||0))).slice(0,10);
   const LAB={};
   cands.forEach(t=>{
     const off=LABEL_OFF[t.n]||[0,0];
@@ -68,7 +67,7 @@ function mapSVG(){
       + (own?'<path d="'+t.d+'" fill="'+own+'" opacity=".78"/><path d="'+t.d+'" fill="none" stroke="'+own+'" stroke-width="6"/>':'')
       + (can?'<path d="'+t.d+'" fill="#fff" opacity=".10"/>':'')
       + (t.castle?'<g transform="translate('+t.cx+','+(t.cy-18*(1.8/VIEW.k))+')" scale="1"><g transform="scale('+(1.8/VIEW.k).toFixed(2)+')"><circle r="20" fill="rgba(232,196,111,.25)" stroke="rgba(232,196,111,.7)" stroke-width="2"/><path d="M-9 11V-7h5v4h4v-4h5v4h4v-4h5V11z" fill="#2B1B0C" stroke="#FFE9B0" stroke-width="1.8" stroke-linejoin="round"/><rect x="-2.5" y="3" width="5" height="8" fill="#FFE9B0"/></g></g>':'')
-      + (lab?'<text class="rgn-n" x="'+lab[0]+'" y="'+lab[1]+'">'+t.n+'</text>':'')
+      + (lab?'<text class="rgn-n" data-a="'+(t.a||0)+'" x="'+lab[0]+'" y="'+lab[1]+'">'+t.n+'</text>':'')
       + (t.castle?'<text class="rgn-h" x="'+t.cx+'" y="'+(t.cy+44)+'">'+('●'.repeat(t.hits||0))+'</text>':'')
       + '</g>';
   }).join('');
@@ -80,12 +79,28 @@ function mapSVG(){
    + '<rect x="0" y="0" width="1000" height="500" fill="url(#pSea)"/>'
    + '<g id="mg">'+cells+'</g></svg>';
 }
+function fixLabels(){
+  const svg=document.getElementById('mapsvg');if(!svg)return;
+  const sr=svg.getBoundingClientRect();
+  const castles=[].slice.call(svg.querySelectorAll('g[data-t] > g')).map(n=>n.getBoundingClientRect());
+  const keep=[];
+  const labs=[].slice.call(svg.querySelectorAll('text.rgn-n')).sort((a,b)=>(+b.dataset.a||0)-(+a.dataset.a||0));
+  labs.forEach(t=>{
+    t.style.display='';
+    const r=t.getBoundingClientRect();
+    const out=(r.left<sr.left+6||r.right>sr.right-6||r.top<sr.top+6||r.bottom>sr.bottom-6);
+    const hitC=castles.some(c=>!(r.right<c.left||r.left>c.right||r.bottom<c.top||r.top>c.bottom));
+    const hitL=keep.some(k=>!(r.right<k.left-2||r.left>k.right+2||r.bottom<k.top-2||r.top>k.bottom+2));
+    if(out||hitL){t.style.display="none";}else{keep.push(r);}
+  });
+}
 function bindMap(){
   const svg=$('#mapsvg'),g=$('#mg');if(!svg||!g)return;
   const apply=()=>{
     const mx=Math.max(0,1000*VIEW.k-1000),my=Math.max(0,500*VIEW.k-500);
     VIEW.x=Math.min(0,Math.max(-mx,VIEW.x));VIEW.y=Math.min(0,Math.max(-my,VIEW.y));
     g.setAttribute('transform','translate('+VIEW.x+' '+VIEW.y+') scale('+VIEW.k+')');
+    if(window.requestAnimationFrame)requestAnimationFrame(fixLabels);
   };
   apply();
   const zi=$('#zin'),zo=$('#zout');
