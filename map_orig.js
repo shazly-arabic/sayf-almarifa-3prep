@@ -5,7 +5,7 @@
    القيم من الصورة المرجعية.
    ============================================================ */
 (function(){
-const OWN={you:'#3F6FA8',a:'#4E9A6B',b:'#B84A4A'};
+const OWN={you:'#3F6FA8',a:'#B84A4A',b:'#4E9A6B'};
 const SHIELD='M0 -13 L10 -7 V4 C10 10 0 15 0 15 C0 15 -10 10 -10 4 V-7 Z';
 
 function shieldPath(t){

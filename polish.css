@@ -139,3 +139,13 @@
 /* شبكة كروت الردهة زي الأصل: أول كارت أعلى اليسار (اتجاه الشبكة LTR والنص عربي) */
 .dstage{direction:ltr}
 .dstage .lcard{direction:rtl}
+
+/* كروت الردهة: المحتوى يملأ الكارت ومفيش فراغ ميت */
+.lcard{justify-content:space-between;gap:.3rem;padding:.7rem .5rem .55rem}
+.lart{flex:1 1 auto;display:flex;align-items:center;justify-content:center;font-size:3rem}
+.lbtn{height:2.8rem;font-size:.92rem;max-width:100%}
+@media(max-width:560px){
+  .lcard{padding:.65rem .45rem .5rem}
+  .lart{font-size:3.1rem}
+  .lbtn{height:2.85rem;font-size:.98rem;max-width:100%}
+}

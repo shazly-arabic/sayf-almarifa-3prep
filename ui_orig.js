@@ -121,7 +121,7 @@ window.showEstimation=function(){
    + '<div class="prope"><span>🔥</span><i id="estfill"></i></div>'
    + '<div class="pest">'
    +   '<div class="prow">'
-   +     '<input class="pin" id="estin" inputmode="numeric" autocomplete="off" placeholder="اكتب رقمك التقديري مثل: 1991">'
+   +     '<input class="pin" id="estin" inputmode="numeric" autocomplete="off" placeholder="اكتب الرقم">'
    +     '<button class="psub" id="estok">تأكيد الإجابة 🛡️</button>'
    +     '<button class="ptel" title="المنظار الفلكي"><span class="tic">🔭</span>'
    +       '<span class="tmeta"><span class="tname">المنظار الفلكي</span><span class="thint">انقر لتقليص نطاق التقدير</span></span>'
@@ -195,6 +195,7 @@ window.finishEst=function(){
 
 /* ---------- شاشة الخريطة على مرجع المستر ---------- */
 window.showMap=function(winner){
+  recompute();
   const S=G().S, T=G().T;
   const num=v=>String(v).replace(/\B(?=(\d{3})+(?!\d))/g,',');
   const card=(cls,ava,name,score)=>'<div class="mcard '+cls+'">'
@@ -225,7 +226,16 @@ window.showMap=function(winner){
   const ex=document.querySelector('.dbtn.exit');
   if(ex)ex.onclick=()=>{ if(confirm('ترجع لصفحة البداية؟')) menu(); };
   document.querySelectorAll('.mmap .rgn').forEach(g=>{
-    g.addEventListener('click',()=>{ try{ window.showAttack(g.dataset.t); }catch(e){} });
+    g.addEventListener('click',()=>{
+      const id=+g.dataset.t;
+      const t=(G().T||[]).find(x=>x.id===id);
+      if(t&&t.owner==='you'){
+        const line=document.querySelector('.astage span');
+        if(line)line.textContent='الإقليم ده بتاعك — اختار إقليم مش بتاعك تهاجمه';
+        return;
+      }
+      try{ window.showAttack(id); }catch(e){}
+    });
   });
 };
 
@@ -249,31 +259,51 @@ function opts(q){
   return '<div class="popts">'+q.o.map((o,i)=>
     '<button class="popt" data-i="'+i+'"><b>'+['أ','ب','جـ','د'][i]+'</b><span>'+o+'</span></button>').join('')+'</div>';
 }
+/* ---------- حالة اللعبة: الملكية والنقاط الحقيقية ---------- */
+function gs(){ try{ return window.__G.S; }catch(e){ return null; } }
+function gt(){ try{ return window.__G.T||[]; }catch(e){ return []; } }
+function recompute(){
+  const S=gs(), T=gt(); if(!S||!S.score) return;
+  ['you','a','b'].forEach(p=>{ S.score[p]=T.filter(t=>t.owner===p).reduce((n,t)=>n+(t.pts||0),0); });
+}
+function scOf(p){ const S=gs(); return (S&&S.score&&S.score[p]!=null)?S.score[p]:0; }
+function fmt(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,','); }
+function markAnswer(btn,ok,correct){
+  btn.classList.add(ok?'right':'wrong');
+  if(!ok){ const r=document.querySelector('.popt[data-i="'+correct+'"]'); if(r)r.classList.add('right'); }
+}
+
 window.showAttack=function(id){
-  const T=G().T, t=(T||[]).find(x=>x.id===id)||{n:'الأقاليم',hits:0,castle:false};
+  const T=gt(), t=T.find(x=>x.id===id)||{n:'الأقاليم',hits:0,castle:false};
   const q=pickQ();
-  const me=G().S&&G().S.turn?G().S.turn:'you';
-  const owner=t.owner||'a';
+  const S=gs();
+  const me=(S&&S.turn)?S.turn:'you';
+  const owner=t.owner||null;
   plateOpen(
     head('سؤال الهجوم','إقليم '+t.n,'🛡️')
     + '<div class="pq"><h3>'+q.q+'</h3></div>'+rope()
     + '<div class="pest">'+opts(q)
     + '<div class="pfoot2">'
     +   '<span class="pchip blue">🛡️ المهاجم: '+nameOf(me)+'</span>'
-    +   '<span class="pchip '+(owner==='b'?'green':(owner==='you'?'blue':'red'))+'">🏰 المدافع: '+nameOf(owner)+'</span>'
+    +   '<span class="pchip '+(owner==='b'?'green':(owner==='you'?'blue':'red'))+'">🏰 المدافع: '+(owner?nameOf(owner):'أرض مفتوحة')+'</span>'
     + '</div></div>',
-    'المرحلة 3: الهجوم — أجب صح لتضم الإقليم',15);
+    'المرحلة 3: الهجوم — أجب صح تهدم حصن من القلعة',15);
   document.querySelectorAll('.popt').forEach(b=>b.onclick=()=>{
     const ok=Number(b.dataset.i)===q.c;
-    b.classList.add(ok?'right':'wrong');
-    setTimeout(()=>{ ok?window.showSiege(id):window.showAttack(id); },600);
+    markAnswer(b,ok,q.c);
+    setTimeout(()=>{
+      if(ok){ window.showSiege(id); }
+      else { window.showResult({region:t.n,winner:owner||null,hits:(t.hits||0),captured:false}); }
+    },900);
   });
 };
+
 window.showSiege=function(id){
-  const T=G().T, t=(T||[]).find(x=>x.id===id)||{n:'الأقاليم',hits:0,castle:true};
+  const T=gt(), t=T.find(x=>x.id===id)||{n:'الأقاليم',hits:0,castle:true};
   const q=pickQ();
   const hits=Math.min(3,(t.hits||0)+1);
   const dots=[0,1,2].map(i=>'<i class="'+(i<hits?'on':'')+'"></i>').join('');
+  const owner=t.owner||null;
   plateOpen(
     head('الحصار','قلعة إقليم '+t.n,'🏰')
     + '<div class="pq"><h3>'+q.q+'</h3></div>'+rope()
@@ -285,29 +315,45 @@ window.showSiege=function(id){
     'المرحلة 4: الحصار — كل إجابة صحيحة تهدم حصنًا',15);
   document.querySelectorAll('.popt').forEach(b=>b.onclick=()=>{
     const ok=Number(b.dataset.i)===q.c;
-    b.classList.add(ok?'right':'wrong');
-    setTimeout(()=>{ window.showResult({region:t.n,winner:ok?'you':'a',hits:hits}); },650);
+    markAnswer(b,ok,q.c);
+    setTimeout(()=>{
+      if(!ok){ window.showResult({region:t.n,winner:owner||null,hits:(t.hits||0),captured:false}); return; }
+      t.hits=hits;
+      if(hits>=3){
+        const was=owner;
+        t.owner='you'; t.hits=0;
+        recompute();
+        window.showResult({region:t.n,winner:'you',hits:3,captured:true,from:was});
+      } else {
+        window.showSiege(id);
+      }
+    },900);
   });
 };
+
 window.showResult=function(r){
-  const S=(G().S&&G().S.score)?G().S:{score:{you:2200,a:1800,b:1600}};
+  const open=!r.winner;
   const win=r.winner||'you';
-  const cls=win==='you'?'blue':(win==='b'?'green':'red');
+  const cls=open?'red':(win==='you'?'blue':(win==='b'?'green':'red'));
   const row=(p,label)=>'<div class="pres '+label+'"><span class="pav2">'+(p==='you'?'🛡️':(p==='a'?'🏹':'🦅'))+'</span>'
-    +'<span class="pname">'+nameOf(p)+'</span><span class="pval2">'+String(S.score[p]||{you:2200,a:1800,b:1600}[p]).replace(/\B(?=(\d{3})+(?!\d))/g,',')+'</span></div>';
+    +'<span class="pname">'+nameOf(p)+'</span><span class="pval2">'+fmt(scOf(p))+'</span></div>';
+  const title = open
+    ? ('إقليم '+r.region+' فضل مفتوح — مفيش ضم')
+    : ((win==='you')
+        ? (nameOf(win)+' ضمّ إقليم '+r.region)
+        : ('إقليم '+r.region+' صمد — فضل مع '+nameOf(win)));
   plateOpen(
     head('نتيجة الجولة','إقليم '+r.region,'🏁')
-    + '<div class="pq"><h3 class="pwin">'+nameOf(win)+' ضمّ إقليم '+r.region+'</h3></div>'
+    + '<div class="pq"><h3 class="pwin">'+title+'</h3></div>'
     + '<div class="pest">'
     +  '<div class="presall">'+row('you','blue')+row('a','red')+row('b','green')+'</div>'
-    +  '<div class="pfoot2"><span class="pchip '+cls+'">🏰 القلعة: '+(r.hits>=3?'سقطت':'صامدة')+'</span>'
-    +    '<button class="psub" id="pnext">الجولة التالية ⚔️</button></div>'
+    +  '<div class="pfoot2"><span class="pchip '+cls+'">🏰 القلعة: '+(r.captured?'سقطت':'صامدة')+'</span>'
+    +    '<button class="psub" id="pnext">الجولة التالية</button></div>'
     + '</div>',
     'المرحلة 5: النتيجة — ملكية الأقاليم اتغيّرت',20);
   const nx=document.querySelector('#pnext');
-  if(nx)nx.onclick=()=>{ try{ window.showMap('you'); }catch(e){} };
+  if(nx)nx.onclick=()=>{ const S=gs(); if(S&&S.round!=null)S.round++; try{ window.showMap('you'); }catch(e){} };
 };
-
 
 /* ---------- لوحات: المتجر / قلعتي / الرواق / الترتيب / عشيرة ---------- */
 const PANELS={

@@ -385,7 +385,7 @@ function showEstimation(){
    + '<div class="esthead"><b>توزيع القلاع والأقاليم</b><span class="estpill">سؤال التقديري</span></div>'
    + '<p class="estq">'+q.q+'</p>'
    + '<div class="esttrack"><i id="estfill"></i></div>'
-   + '<div class="estrow"><input id="estin" inputmode="numeric" autocomplete="off" placeholder="اكتب رقمك التقديري مثل: ١٩٩١"><button class="estbtn" id="estok">تأكيد الإجابة</button></div>'
+   + '<div class="estrow"><input id="estin" inputmode="numeric" autocomplete="off" placeholder="اكتب الرقم"><button class="estbtn" id="estok">تأكيد الإجابة</button></div>'
    + '<div class="estwho" id="estwho">'+(humans.length>1?('دور '+nameOf(humans[0])):'')+'</div>'
    + '<div class="estbars">'+seats.map(p=>'<div class="estbar" data-p="'+p+'" style="--c:'+ESTCOL[p]+'"><i></i><span class="q3">???</span><em>""</em></div>').join('')+'</div>'
    + '<div class="estfoot"><span class="estpill2">معرفة واستراتيجية</span><i>الأقرب للرقم الصحيح يختار أرضه الأول</i></div>'
