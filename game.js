@@ -1,4 +1,4 @@
-/* سيف المعرفة — حرب العقول وغزو الأقاليم (تالتة إعدادي) */
+/* سيف النماذج الاسترشادية — حرب العقول وغزو الأقاليم (تالتة إعدادي) */
 (function(){
 'use strict';
 const ARD=['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
@@ -339,8 +339,8 @@ function endScreen(win){
    + '<button class="share" id="share">شارك نتيجتك</button></div>';
   $('#again').onclick=()=>{newGame();render();};
   $('#share').onclick=async()=>{
-    const txt='لعبت سيف المعرفة — تالتة إعدادي، وجبت '+ar(S.score.you)+' نقطة في '+ar(S.round)+' جولة. العب معايا: https://shazly-arabic.github.io/sayf-almarifa-3prep/';
-    try{ if(navigator.share){ await navigator.share({title:'سيف المعرفة',text:txt}); return; } }catch(e){}
+    const txt='لعبت سيف النماذج الاسترشادية — تالتة إعدادي، وجبت '+ar(S.score.you)+' نقطة في '+ar(S.round)+' جولة. العب معايا: https://shazly-arabic.github.io/sayf-almarifa-3prep/';
+    try{ if(navigator.share){ await navigator.share({title:'سيف النماذج الاسترشادية',text:txt}); return; } }catch(e){}
     try{ await navigator.clipboard.writeText(txt); toast('النتيجة اتنسخت — الصقها في واتساب'); }catch(e){ toast('مش قادر أشارك من المتصفح ده'); }
   };
 }
@@ -469,10 +469,10 @@ function menu(){
   $('#app').innerHTML=''
    + '<div class="hub">'
    +   '<div class="hubtop">'
-   +     '<div class="ht-r"><span class="av">'+ICO.castle+'</span><b>فارس المعرفة</b><i>المستوى <em>٢٣</em></i></div>'
+   +     '<div class="ht-r"><span class="av"><img src="logo.webp" alt="الشاذلي"></span><b>فارس المعرفة</b><i>المستوى <em>٢٣</em></i></div>'
    +     '<div class="ht-l"><span class="ars">ترسانة الملوك والفتوحات</span><span class="troph">جوائز <b>٣</b> · أوسمة <b>١</b></span></div>'
    +   '</div>'
-   +   '<div class="hubhead"><button class="exitbtn">خروج من اللعبة</button><div class="htitle"><b>سيف المعرفة</b></div></div>'
+   +   '<div class="hubhead"><button class="exitbtn">خروج من اللعبة</button><div class="htitle"><b>سيف النماذج الاسترشادية</b></div></div>'
    +   '<p class="hubsub">لعبة فردية: تحدّ قادة الكمبيوتر في المعرفة والاستراتيجية</p>'
    +   '<div class="hcards">'
    +     '<button class="hcard" data-go="castle"><span class="hic">'+ICO.castle+'</span><b>قلعتي</b></button>'
