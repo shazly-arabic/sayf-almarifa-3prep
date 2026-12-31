@@ -106,3 +106,26 @@
   .abrand{font-size:.72rem;overflow:hidden;text-overflow:ellipsis;max-width:52vw}
   .beta{display:none}
 }
+
+/* الموبايل: تكبير محتوى كارت التقدير ليملأ الشاشة بشكل طبيعي */
+@media(max-width:560px){
+  .pq h3{font-size:1.42rem;line-height:1.5}
+  .pest{gap:.85rem}
+  .pin{height:3.25rem;font-size:1.34rem}
+  .psub,.ptel{height:3.25rem;font-size:1.04rem}
+  .pbar2{height:3.4rem}
+  .pbar2 .pmain{font-size:1.34rem}
+  .pbar2 .pav{width:2.4rem;height:2.4rem;font-size:1.2rem}
+  .pfoot{height:auto;padding:.6rem 0 .3rem}
+  .pmascot{font-size:3rem}
+  .pribbon{font-size:.84rem}
+}
+@media(max-width:560px){
+  .atools .dbtn.on{display:none}
+  .abrand{max-width:none;flex:1;text-align:center}
+  .atools .dbtn.cancel{font-size:.58rem;padding:0 .35rem}
+}
+@media(max-width:560px){
+  .atop{flex-wrap:wrap;height:auto;padding:.2rem .4rem}
+  .abrand{order:-1;flex:1 1 100%;text-align:center;font-size:.78rem;margin:.1rem 0 .2rem}
+}
