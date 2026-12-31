@@ -19,10 +19,10 @@ function say(line){
 /* ---------- الخريطة: خريطة العالم (Natural Earth) ---------- */
 const REGIONS=window.WORLDMAP||[];
 const CAPITALS={ 'مصر':'you', 'العراق':'a', 'أوروبا الغربية':'b' };
-const NAMES={you:'فارس المعرفة',a:'قائد الروم',b:'قائد الفرس'};
-const COL={you:'#E8C46F',a:'#C8463D',b:'#2F6B8F'};
+const NAMES={you:'أنت',a:'الروم',b:'فارس المعرفة'};
+const COL={you:'#3F6FA8',a:'#B84A4A',b:'#4E9A6B'};
 let T=[],S={},QB=[],MODE='bot';
-const NAMES2P={you:'اللاعب الأول',a:'اللاعب التاني',b:'قائد الفرس'};
+const NAMES2P={you:'أنت',a:'الروم',b:'فارس المعرفة'};
 function nameOf(p){return (MODE==='2p'&&NAMES2P[p])?NAMES2P[p]:NAMES[p];}
 const LABEL_OFF={'مصر':[0,-20],'الشام':[34,4],'العراق':[-6,18],'الحجاز':[12,8],'تركيا':[-18,-12],'فارس':[12,8],'أوروبا الغربية':[0,-10],'أوروبا الشرقية':[8,6],'روسيا':[0,-8],'الصين':[0,-6],'الهند':[0,12],'الجزائر':[0,6],'ليبيا':[0,6],'السودان':[0,8],'أمريكا الشمالية':[0,-8],'أمريكا الجنوبية':[0,8],'أستراليا':[0,8],'اليمن':[22,6],'الخليج':[24,-2],'تونس':[-22,0],'القوقاز':[22,6],'الشمال':[-6,-10],'المغرب':[-14,6],'الحبشة':[14,6],'غرب أفريقيا':[0,6],'وسط أفريقيا':[0,6],'شرق أفريقيا':[10,6],'الجنوب الأفريقي':[0,8],'أفغانستان':[14,4],'وسط آسيا':[0,-4],'اليابان':[18,-6],'جنوب شرق آسيا':[0,10],'المكسيك':[-8,6],'الكاريبي':[14,-6]};
 function newGame(){
@@ -245,7 +245,7 @@ function render(){
    + '<div class="phasebar"><span>'+(S.phase==='expand'?'مرحلة التوسّع':'مرحلة الهجوم')+'</span><b>الجولة '+ar(S.round)+'</b></div>'
    + '<div class="powers">'+pwr+'</div>'
    + '<div class="mapwrap"><div class="zoomers"><button id="zin">+</button><button id="zout">−</button></div>'+mapSVG()
-   +   '<span class="lg"><i class="sw own" style="background:'+COL.you+'"></i>أنت</span><span class="lg"><i class="sw own" style="background:'+COL.a+'"></i>الروم</span><span class="lg"><i class="sw own" style="background:'+COL.b+'"></i>الفرس</span></div>'
+   +   '<span class="lg"><i class="sw own" style="background:'+COL.you+'"></i>'+NAMES.you+'</span><span class="lg"><i class="sw own" style="background:'+COL.a+'"></i>'+NAMES.a+'</span><span class="lg"><i class="sw own" style="background:'+COL.b+'"></i>'+NAMES.b+'</span></div>'
    + '</div>'
    + '<div class="scores">'
    +   shown.map(p=>'<span class="sc" style="--c:'+COL[p]+'"><b>'+nameOf(p)+'</b><i>النقاط: <b class="scn">'+String(S.score[p])+'</b></i></span>').join('')
@@ -363,7 +363,7 @@ function endScreen(win){
 /* ---------- البداية ---------- */
 
 /* ===== السؤال التقديري: أسبقية اختيار القلاع ===== */
-const ESTCOL={you:'#3F6FA8',a:'#4E9A6B',b:'#B84A4A'};
+const ESTCOL={you:'#3F6FA8',a:'#B84A4A',b:'#4E9A6B'};
 let EST=null;
 function toNum(s){
   s=String(s||'').replace(/[\u0660-\u0669]/g,d=>String(d.charCodeAt(0)-0x0660)).replace(/[\u06F0-\u06F9]/g,d=>String(d.charCodeAt(0)-0x06F0));

@@ -56,7 +56,7 @@ function pcard(cls,ava,name,score,active){
    +'<span class="ps">'+score+'</span></span></div>';
 }
 function arenaShell(body,stageLine,clock){
-  const S=G().S||{score:{you:2200,a:1800,b:1600}};
+  const S=(G().S&&G().S.score)?G().S:{score:{you:2200,a:1800,b:1600}};
   const num=v=>String(v).replace(/\B(?=(\d{3})+(?!\d))/g,',');
   return '<div class="arena">'
    + '<header class="atop">'
@@ -106,7 +106,7 @@ window.showEstimation=function(){
   const humans=(G().MODE==='2p')?['you','a']:['you'];
   ESTL={q:q,seats:seats,humans:humans,hi:0,g:{},left:20,timer:null,done:false};
   const av={you:'🛡️',a:'🏹',b:'🦅'};
-  const cls={you:'blue',a:'green',b:'red'};
+  const cls={you:'blue',a:'red',b:'green'};
   const bars=seats.map(p=>'<div class="pbar2 '+cls[p]+'" data-p="'+p+'">'
     +'<div class="pav">'+av[p]+'</div>'
     +'<div class="ptime">⏱️ <span>--</span></div>'
@@ -202,9 +202,9 @@ window.showMap=function(winner){
     +'<span class="mbar"><strong>'+name+'</strong></span>'
     +'<span class="mcnt">'+num(score)+'</span></div>';
   const row='<div class="mrow">'
-    + card('blue','🛡️','أنت',S.score.you)
-    + card('green','🏹','زينب',S.score.a)
-    + card('red','🦅','لي',S.score.b)
+    + card('blue','🛡️',nameOf('you'),S.score.you)
+    + card('red','🏹',nameOf('a'),S.score.a)
+    + card('green','🦅',nameOf('b'),S.score.b)
     +'</div>';
   const map='<div class="mmap">'+window.MAPORIG(T)+'</div>';
   document.querySelector('#app').innerHTML=
@@ -225,8 +225,87 @@ window.showMap=function(winner){
   const ex=document.querySelector('.dbtn.exit');
   if(ex)ex.onclick=()=>{ if(confirm('ترجع لصفحة البداية؟')) menu(); };
   document.querySelectorAll('.mmap .rgn').forEach(g=>{
-    g.addEventListener('click',()=>{ try{ if(window.__G.pick)window.__G.pick(g.dataset.t); }catch(e){} });
+    g.addEventListener('click',()=>{ try{ window.showAttack(g.dataset.t); }catch(e){} });
   });
+};
+
+
+/* ---------- شاشات الهجوم والحصار والنتيجة ---------- */
+function pickQ(){ const b=window.QBANK||[]; return b.length?b[Math.floor(Math.random()*b.length)]:{q:'—',o:['—','—','—','—'],c:0}; }
+function plateOpen(inner,stageLine,clock){
+  let back=''; try{ back='<div class="estback" aria-hidden="true">'+G().mapSVG()+'</div>'; }catch(e){}
+  document.querySelector('#app').innerHTML=arenaShell(back||'<div style="flex:1"></div>',stageLine,clock||20)
+    +'<div class="estov" id="estov"><div class="parch">'+inner+'</div></div>';
+  const ex=document.querySelector('.dbtn.exit');
+  if(ex)ex.onclick=()=>{ if(confirm('ترجع لصفحة البداية؟')) menu(); };
+}
+function head(tag,target,ico){
+  return '<div class="pmeta"><div class="pflag">'+(ico||'📜')+'</div>'
+   + '<span class="ptag">'+tag+'</span><span class="ptarget">'+target+'</span>'
+   + '<button class="preport" title="إبلاغ">!</button></div>';
+}
+function rope(){ return '<div class="prope"><span>🔥</span><i id="estfill" style="width:100%"></i></div>'; }
+function opts(q){
+  return '<div class="popts">'+q.o.map((o,i)=>
+    '<button class="popt" data-i="'+i+'"><b>'+['أ','ب','جـ','د'][i]+'</b><span>'+o+'</span></button>').join('')+'</div>';
+}
+window.showAttack=function(id){
+  const T=G().T, t=(T||[]).find(x=>x.id===id)||{n:'الأقاليم',hits:0,castle:false};
+  const q=pickQ();
+  const me=G().S&&G().S.turn?G().S.turn:'you';
+  const owner=t.owner||'a';
+  plateOpen(
+    head('سؤال الهجوم','إقليم '+t.n,'🛡️')
+    + '<div class="pq"><h3>'+q.q+'</h3></div>'+rope()
+    + '<div class="pest">'+opts(q)
+    + '<div class="pfoot2">'
+    +   '<span class="pchip blue">🛡️ المهاجم: '+nameOf(me)+'</span>'
+    +   '<span class="pchip '+(owner==='b'?'green':(owner==='you'?'blue':'red'))+'">🏰 المدافع: '+nameOf(owner)+'</span>'
+    + '</div></div>',
+    'المرحلة 3: الهجوم — أجب صح لتضم الإقليم',15);
+  document.querySelectorAll('.popt').forEach(b=>b.onclick=()=>{
+    const ok=Number(b.dataset.i)===q.c;
+    b.classList.add(ok?'right':'wrong');
+    setTimeout(()=>{ ok?window.showSiege(id):window.showAttack(id); },600);
+  });
+};
+window.showSiege=function(id){
+  const T=G().T, t=(T||[]).find(x=>x.id===id)||{n:'الأقاليم',hits:0,castle:true};
+  const q=pickQ();
+  const hits=Math.min(3,(t.hits||0)+1);
+  const dots=[0,1,2].map(i=>'<i class="'+(i<hits?'on':'')+'"></i>').join('');
+  plateOpen(
+    head('الحصار','قلعة إقليم '+t.n,'🏰')
+    + '<div class="pq"><h3>'+q.q+'</h3></div>'+rope()
+    + '<div class="pest">'
+    +  '<div class="psiege"><span class="pslab">حصون القلعة</span><span class="pdots">'+dots+'</span>'
+    +    '<span class="pshint">'+(hits>=3?'القلعة على وشك السقوط':'الضربة القادمة تهدم حصنًا')+'</span></div>'
+    +  opts(q)
+    + '</div>',
+    'المرحلة 4: الحصار — كل إجابة صحيحة تهدم حصنًا',15);
+  document.querySelectorAll('.popt').forEach(b=>b.onclick=()=>{
+    const ok=Number(b.dataset.i)===q.c;
+    b.classList.add(ok?'right':'wrong');
+    setTimeout(()=>{ window.showResult({region:t.n,winner:ok?'you':'a',hits:hits}); },650);
+  });
+};
+window.showResult=function(r){
+  const S=(G().S&&G().S.score)?G().S:{score:{you:2200,a:1800,b:1600}};
+  const win=r.winner||'you';
+  const cls=win==='you'?'blue':(win==='b'?'green':'red');
+  const row=(p,label)=>'<div class="pres '+label+'"><span class="pav2">'+(p==='you'?'🛡️':(p==='a'?'🏹':'🦅'))+'</span>'
+    +'<span class="pname">'+nameOf(p)+'</span><span class="pval2">'+String(S.score[p]||{you:2200,a:1800,b:1600}[p]).replace(/\B(?=(\d{3})+(?!\d))/g,',')+'</span></div>';
+  plateOpen(
+    head('نتيجة الجولة','إقليم '+r.region,'🏁')
+    + '<div class="pq"><h3 class="pwin">'+nameOf(win)+' ضمّ إقليم '+r.region+'</h3></div>'
+    + '<div class="pest">'
+    +  '<div class="presall">'+row('you','blue')+row('a','red')+row('b','green')+'</div>'
+    +  '<div class="pfoot2"><span class="pchip '+cls+'">🏰 القلعة: '+(r.hits>=3?'سقطت':'صامدة')+'</span>'
+    +    '<button class="psub" id="pnext">الجولة التالية ⚔️</button></div>'
+    + '</div>',
+    'المرحلة 5: النتيجة — ملكية الأقاليم اتغيّرت',20);
+  const nx=document.querySelector('#pnext');
+  if(nx)nx.onclick=()=>{ try{ window.showMap('you'); }catch(e){} };
 };
 
 /* إعادة رسم الردهة بعد تجاوز الدوال القديمة */
