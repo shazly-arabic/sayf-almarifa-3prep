@@ -135,3 +135,7 @@
   .estback{opacity:1}
   .estback svg.map{opacity:.34;filter:blur(2px) sepia(.45) saturate(.75)}
 }
+
+/* شبكة كروت الردهة زي الأصل: أول كارت أعلى اليسار (اتجاه الشبكة LTR والنص عربي) */
+.dstage{direction:ltr}
+.dstage .lcard{direction:rtl}
