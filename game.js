@@ -141,7 +141,7 @@ function resolve(i){
   playSfx(ok?'sah':'khatta');
   if(ok)say(pickPraise());else say('مش مشكلة، الجواب الصح اتوضح قدامك');
   const btn=el('button','nextbtn',QA.mode==='attack'?'كمّل المعركة':'كمّل');
-  btn.onclick=()=>{const cb=QA.cb;const res=ok;QA=null;$('#modal').hidden=true;cb(res);};
+  btn.onclick=()=>{const cb=QA.cb;const res=ok;QA=null;const m=$('#modal');m.hidden=true;m.innerHTML='';cb(res);};
   box.appendChild(btn);
   setTimeout(()=>{if(QA&&QA.locked)btn.focus();},100);
 }
@@ -242,7 +242,7 @@ function botTurn(who,done){
   if(!targets.length&&!castles.length){done();return;}
   const t=targets.length?targets[rnd(targets.length)]:(castles.length?castles[rnd(castles.length)]:null);
   if(!t){done();return;}
-  const ok=Math.random()<0.55;
+  const ok=Math.random()<0.45;
   if(ok){
     if(t.castle){t.hits=(t.hits||0)+1;S.score[who]+=300;
       if(t.hits>=3){t.owner=who;t.hits=0;S.score[who]+=1000;log(NAMES[who]+' أسقط '+t.n);}
@@ -259,14 +259,20 @@ function checkEnd(){
   const mine=T.filter(t=>t.owner==='you').length;
   const others=T.filter(t=>t.owner&&t.owner!=='you').length;
   const enemyCastles=T.filter(t=>t.castle&&t.owner&&t.owner!=='you').length;
+  const myCastle=T.find(t=>t.castle&&t.id===102);
   if(enemyCastles===0||others===0){S.over=true;endScreen(true);return true;}
-  if(mine===0||S.round>12){S.over=true;endScreen(false);return true;}
+  if(myCastle.owner!=='you'){S.over=true;endScreen(false);return true;}
+  if(S.round>16){
+    S.over=true;
+    const win=S.score.you>=Math.max(S.score.a,S.score.b);
+    endScreen(win);return true;
+  }
   return false;
 }
 function endScreen(win){
   const rank=['you','a','b'].sort((x,y)=>S.score[y]-S.score[x]);
   const place=rank.indexOf('you')+1;
-  const medal=['الأول','التاني','التالت'][place-1];
+  const medal=win?['الأول','التاني','التالت'][place-1]:'خسارة';
   say(win?'مبروك، كسبت المعركة، أنت فارس المعرفة':'انتهت المعركة، حاول تاني وتقدر تكسب');
   sticker(win?'sah':'khatta');playSfx(win?'sah':'khatta');
   $('#app').innerHTML='<div class="end '+(win?'win':'lose')+'">'
