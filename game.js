@@ -46,26 +46,26 @@ function adjacentToOwned(p){
 function buildLattice(){return null;}
 let VIEW={k:1.55,x:0,y:0},DRAG=null,DRAGGED=false;
 function mapSVG(){
-  const placed=[];
-  const order=T.slice().sort((x,y)=>((y.a||0)-(x.a||0))).map(t=>t.id);
-  const allow={};order.forEach((id,i)=>{allow[id]=true;});
+  const cands=T.filter(t=>t.castle||t.big||VIEW.k>1.35).slice().sort((a,b)=>((b.a||0)-(a.a||0)));
+  const placed=[],LAB={};
+  cands.forEach(t=>{
+    const off=LABEL_OFF[t.n]||[0,0];
+    const lx=Math.min(900,Math.max(100,t.cx+off[0])), ly=t.cy+(t.castle?30:6)+off[1];
+    const w=t.n.length*12+12;
+    const box=[lx-w/2,ly-20,lx+w/2,ly+8];
+    if(placed.some(b=>!(box[2]<b[0]||box[0]>b[2]||box[3]<b[1]||box[1]>b[3])))return;
+    placed.push(box);LAB[t.id]=[lx,ly];
+  });
   const cells=T.map(t=>{
     const own=t.owner?COL[t.owner]:null;
     const can=canPick(t);
-    const off=LABEL_OFF[t.n]||[0,0];
-    const want=t.castle||t.big||VIEW.k>1.35;
-    const lx=t.cx+off[0], ly=t.cy+(t.castle?30:6)+off[1];
-    const w=t.n.length*11+10;
-    const box=[lx-w/2,ly-18,lx+w/2,ly+6];
-    const hit=want&&placed.some(b=>!(box[2]<b[0]||box[0]>b[2]||box[3]<b[1]||box[1]>b[3]));
-    if(want&&!hit)placed.push(box);
-    const lbl=want&&!hit;
+    const lab=LAB[t.id];
     return '<g class="rgn'+(can?' can':'')+(t.owner?' own-'+t.owner:'')+'" data-t="'+t.id+'">'
       + '<path d="'+t.d+'" fill="url(#pLand)" stroke="#5B3A18" stroke-width="2"/>'
       + (own?'<path d="'+t.d+'" fill="'+own+'" opacity=".55"/><path d="'+t.d+'" fill="none" stroke="'+own+'" stroke-width="3"/>':'')
       + (can?'<path d="'+t.d+'" fill="#fff" opacity=".10"/>':'')
       + (t.castle?'<g transform="translate('+t.cx+','+(t.cy-18)+')"><circle r="20" fill="rgba(232,196,111,.25)" stroke="rgba(232,196,111,.7)" stroke-width="2"/><path d="M-9 11V-7h5v4h4v-4h5v4h4v-4h5V11z" fill="#2B1B0C" stroke="#FFE9B0" stroke-width="1.8" stroke-linejoin="round"/><rect x="-2.5" y="3" width="5" height="8" fill="#FFE9B0"/></g>':'')
-      + (lbl?'<text class="rgn-n" x="'+lx+'" y="'+ly+'">'+t.n+'</text>':'<circle cx="'+t.cx+'" cy="'+t.cy+'" r="3.4" fill="#FFE9B0" stroke="#5B3A18" stroke-width="1.6"/>')
+      + (lab?'<text class="rgn-n" x="'+lab[0]+'" y="'+lab[1]+'">'+t.n+'</text>':'')
       + (t.castle?'<text class="rgn-h" x="'+t.cx+'" y="'+(t.cy+44)+'">'+('●'.repeat(t.hits||0))+'</text>':'')
       + '</g>';
   }).join('');
@@ -445,6 +445,22 @@ cup:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.
 medal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="15" r="5"/><path d="M9 10L6 3M15 10l3-7"/></svg>',
 flag:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M6 21V4h11l-2 4 2 4H6"/></svg>'
 };
+
+function panel(kind){
+  const P={
+    castle:{t:'قلعتي',b:'قلعتك في مصر — ٣ حصون. كل ضربة صح من الخصم تهدم حصنًا، والقلعة تسقط بعد ٣ ضربات وتضم أراضيها لمن أسقطها.',x:['القلعة: مصر','الحصون: ٣','الأراضي: ١']},
+    store:{t:'المتجر',b:'الأدوات تُشترى بالذهب. الأدوات المتاحة في شريط اللعب:',x:['٥٠:٥٠ — ٢٠٠ ذهب','استشارة الحكيم — ٢٥٠ ذهب','تجميد الوقت — ١٥٠ ذهب','المنظار الفلكى — ٣٠٠ ذهب','مناورة — ٤٠٠ ذهب']},
+    hall:{t:'الرواق',b:'أوسمة وبطولات تُفتح مع تقدمك في المعارك.',x:['أول ضم إقليم','أول قلعة تسقطها','٣ إجابات صح متتالية','الفوز بمعركة كاملة']},
+    rank:{t:'الترتيب',b:'أفضل اللاعبين بالنقاط.',x:['١ — فارس المعرفة — ٢٬٢٠٠','٢ — يوسف — ١٬٨٠٠','٣ — نا — ١٬٦٠٠']},
+    clan:{t:'عشيرة',b:'عشيرة فرسان المعرفة — انضم لتفوز بجوائز جماعية.',x:['الأعضاء: ١','الرتبة: قائد','جوائز الأسبوع: —']}
+  }[kind];
+  if(!P)return;
+  const m=el('div','pmodal');
+  m.innerHTML='<div class="pbox"><div class="phead"><b>'+P.t+'</b><button class="pclose">✕</button></div><p class="ptext">'+P.b+'</p><ul class="plist">'+P.x.map(i=>'<li>'+i+'</li>').join('')+'</ul></div>';
+  document.body.appendChild(m);
+  m.querySelector('.pclose').onclick=()=>m.remove();
+  m.onclick=e=>{if(e.target===m)m.remove();};
+}
 function menu(){
   const pw=[['الرماة','٦','🏹'],['تجديد','٤','⚙️'],['المنظار','٥','🔭'],['مناورة','٢','🪄'],['المدفع','٥','💣']];
   $('#app').innerHTML=''
@@ -472,7 +488,7 @@ function menu(){
   document.querySelectorAll('.hcard').forEach(b=>b.onclick=()=>{
     const go=b.dataset.go;
     if(go==='play'){newGame();showEstimation();return;}
-    toast({castle:'قلعتك في مصر — قوتها ٣ حصون',store:'المتجر: الأدوات تُشترى بالذهب',hall:'الرواق: أوسمة وبطولات',rank:'الترتيب: أفضل اللاعبين',clan:'العشيرة: انضم لفرسان المعرفة'}[go]);
+    panel(go);
   });
 }
 
