@@ -25,33 +25,64 @@ function say(line){
     speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}
 }
 
-/* ---------- الخريطة ---------- */
-const LANDS=[
- {id:0,n:'سيناء',k:'desert'},{id:1,n:'الدلتا',k:'green'},{id:2,n:'الإسكندرية',k:'sea'},
- {id:3,n:'الصعيد',k:'green'},{id:4,n:'الواحات',k:'desert'},{id:5,n:'البحر الأحمر',k:'sea'},
- {id:6,n:'النوبة',k:'desert'},{id:7,n:'الفيوم',k:'green'},{id:8,n:'القناة',k:'sea'},
- {id:9,n:'مطروح',k:'desert'},{id:10,n:'أسيوط',k:'green'},{id:11,n:'أسوان',k:'sea'}
-];
-const CASTLES=[
- {id:100,n:'قلعة الروم',e:'🏰',owner:'a',hits:0},
- {id:101,n:'قلعة الفرس',e:'🏯',owner:'b',hits:0},
- {id:102,n:'قلعتك',e:'🏰',owner:'you',hits:0}
-];
+/* ---------- الخريطة: محافظات مصر ---------- */
+const REGIONS=window.EGMAP||[];
+const SEA=['الإسكندرية','بورسعيد','السويس','البحر الأحمر','دمياط','كفر الشيخ'];
+const DESERT=['مطروح','الوادي الجديد','شمال سيناء','جنوب سيناء','أسوان','الأقصر','قنا','سوهاج','المنيا','بني سويف','أسيوط','الفيوم'];
+const CAPITALS={ 'القاهرة':'you', 'الإسكندرية':'a', 'أسيوط':'b' };
 const NAMES={you:'فارس المعرفة',a:'قائد الروم',b:'قائد الفرس'};
 const COL={you:'#E8C46F',a:'#C8463D',b:'#2F6B8F'};
-
-let T=[];  // territories
+let T=[],S={},QB=[],MODE='bot';
+const NAMES2P={you:'اللاعب الأول',a:'اللاعب التاني',b:'قائد الفرس'};
+function nameOf(p){return (MODE==='2p'&&NAMES2P[p])?NAMES2P[p]:NAMES[p];}
+function terrainOf(n){
+  if(SEA.indexOf(n)>-1)return 'sea';
+  if(n==='الشرقية'||n==='الدقهلية'||n==='الغربية'||n==='المنوفية'||n==='القليوبية'||n==='البحيرة'||n==='الإسماعيلية'||n==='القاهرة'||n==='الجيزة')return 'green';
+  return 'desert';
+}
 function newGame(){
-  T=[];
-  LANDS.forEach(l=>T.push({id:l.id,n:l.n,k:l.k,owner:null,castle:false,pts:100+rnd(3)*100}));
-  CASTLES.forEach(c=>T.push({id:c.id,n:c.n,k:'castle',owner:c.owner,castle:true,hits:0,pts:1000}));
+  T=REGIONS.map((r,i)=>{
+    const cap=CAPITALS[r.n];
+    return {id:i,n:r.n,k:terrainOf(r.n),d:r.d,cx:r.cx,cy:r.cy,adj:r.adj,big:r.big,
+      owner:cap||null,castle:!!cap,hits:0,pts:cap?1000:(100+rnd(3)*100)};
+  });
   S={round:1,phase:'expand',turn:'you',score:{you:0,a:0,b:0},acts:3,log:[],mode:MODE,
      power:{fifty:1,sage:1,freeze:1},used:0,over:false,qi:0,queue:[]};
   QB=shuffle(window.QBANK||[]);
 }
-let S={},QB=[],MODE='bot';
-const NAMES2P={you:'اللاعب الأول',a:'اللاعب التاني',b:'قائد الفرس'};
-function nameOf(p){return (MODE==='2p'&&NAMES2P[p])?NAMES2P[p]:NAMES[p];}
+function myLands(p){return T.filter(t=>t.owner===p);}
+function adjacentToOwned(p){
+  const own=myLands(p), out=[];
+  own.forEach(o=>o.adj.forEach(i=>{const t=T[i];if(t&&t.owner!==p&&out.indexOf(t)<0)out.push(t);}));
+  return out;
+}
+function buildLattice(){return null;}
+function mapSVG(){
+  const cells=T.map(t=>{
+    const own=t.owner?COL[t.owner]:null;
+    const can=canPick(t);
+    return '<g class="rgn'+(can?' can':'')+(t.owner?' own-'+t.owner:'')+'" data-t="'+t.id+'">'
+      + '<path d="'+t.d+'" fill="url(#'+(t.k==='sea'?'tSea':(t.k==='green'?'tGreen':'tDesert'))+')" stroke="rgba(18,10,4,.7)" stroke-width="1.1"/>'
+      + (own?'<path d="'+t.d+'" fill="'+own+'" opacity=".42"/><path d="'+t.d+'" fill="none" stroke="'+own+'" stroke-width="1.8"/>':'')
+      + (can?'<path d="'+t.d+'" fill="#fff" opacity=".07"/>':'')
+      + (t.castle?'<g transform="translate('+t.cx+','+(t.cy-6)+')"><path d="M-6 5V-2l2 1.4V-3l2 1.4V-3l2 1.4V-3l2 1.4v8z" fill="none" stroke="#FFE9B0" stroke-width="1.2" stroke-linejoin="round"/><path d="M-7.5 5h15" stroke="#FFE9B0" stroke-width="1.2"/></g>':'')
+      + (t.big||t.castle?'<text class="rgn-n" x="'+t.cx+'" y="'+(t.cy+(t.castle?16:4))+'">'+t.n+'</text>':'<circle cx="'+t.cx+'" cy="'+t.cy+'" r="1.6" fill="#FFE9B0" opacity=".85"/>')
+      + (t.castle?'<text class="rgn-h" x="'+t.cx+'" y="'+(t.cy+24)+'">'+('●'.repeat(t.hits||0))+'</text>':'')
+      + '</g>';
+  }).join('');
+  const HH=(window.EGH||430);
+  return '<svg class="map" viewBox="0 0 340 '+HH+'" preserveAspectRatio="xMidYMid meet">'
+   + '<defs>'
+   + '<linearGradient id="tDesert" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8A6A32"/><stop offset="1" stop-color="#5B4520"/></linearGradient>'
+   + '<linearGradient id="tGreen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3A6A40"/><stop offset="1" stop-color="#22402A"/></linearGradient>'
+   + '<linearGradient id="tSea" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2A6580"/><stop offset="1" stop-color="#15384C"/></linearGradient>'
+   + '</defs>'
+   + '<rect x="0" y="0" width="340" height="'+HH+'" rx="16" fill="#1B0F06"/>'
+   + '<g opacity=".18" stroke="#E8C46F" stroke-width="1" fill="none">'
+   +   '<path d="M0 40h340M0 90h340M0 140h340M0 190h340M0 240h340M0 290h340M0 340h340M0 390h340"/>'
+   + '</g>'
+   + cells + '</svg>';
+}
 
 /* ---------- الأسئلة ---------- */
 function nextQ(){
@@ -165,16 +196,6 @@ function neighbors(terr){
   return T.filter(t=>t.owner&&t.owner!==S.turn&&!t.castle);
 }
 function render(){
-  const map=T.map(t=>{
-    const own=t.owner?NAMES[t.owner]:'أرض محتلة';
-    const cls='terr k-'+(t.k||'desert')+(t.castle?' castle':'')+(t.owner?' own-'+t.owner:'')+(!t.owner&&S.phase==='expand'?' open':'');
-    const hits=t.castle&&t.hits?'<span class="hits">'+'●'.repeat(t.hits)+'</span>':'';
-    return '<button class="'+cls+'" data-t="'+t.id+'" '+(canPick(t)?'':'disabled')+'>'
-      + '<span class="tn">'+t.n+'</span>'
-      + '<span class="tp">'+ar(t.pts)+'</span>'+hits
-      + (t.owner?'<span class="flag" style="background:'+COL[t.owner]+'"></span><span class="own">'+NAMES[t.owner].replace('فارس المعرفة','أنت')+'</span>':'<span class="own free">فاضية</span>')
-      + '</button>';
-  }).join('');
   const pwr=['fifty','sage','freeze'].map(k=>{
     const lbl={fifty:'٥٠:٥٠',sage:'استشارة الحكيم',freeze:'تجميد الوقت'}[k];
     return '<span class="pwchip'+(S.power[k]?'':' used')+'">'+lbl+(S.power[k]?' · متاح':' · خلص')+'</span>';
@@ -188,13 +209,13 @@ function render(){
    + '</header>'
    + '<div class="phasebar"><span>'+(S.phase==='expand'?'مرحلة التوسّع':'مرحلة الهجوم')+'</span><b>الجولة '+ar(S.round)+'</b></div>'
    + '<div class="powers">'+pwr+'</div>'
-   + '<div class="mapwrap"><div class="board">'+map+'</div></div>'
+   + '<div class="mapwrap">'+mapSVG()+'</div>'
    + '<div class="scores">'
    +   shown.map(p=>'<span class="sc" style="--c:'+COL[p]+'"><b>'+nameOf(p)+'</b><i>'+ar(S.score[p])+' نقطة</i></span>').join('')
    + '</div>'
    + '<div class="log" id="log">'+S.log.slice(-3).map(l=>'<p>'+l+'</p>').join('')+'</div>'
    + '<p class="hint">'+((MODE==='2p')?('دور '+nameOf(S.turn)+' — '):'')+(S.phase==='expand'?'دوس على أرض فاضية واجاوب صح عشان تضمها':'دوس على إقليم تابع للخصم وهاجمه — القلعة بتقع بعد ٣ إجابات صح')+'</p>';
-  document.querySelectorAll('.terr').forEach(b=>b.onclick=()=>pick(+b.dataset.t));
+  document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>pick(+b.dataset.t));
   $('#snd').onclick=()=>{voiceOn=!voiceOn;if(!voiceOn&&window.speechSynthesis)speechSynthesis.cancel();render();};
   paintPower();
 }
@@ -206,7 +227,7 @@ function canPick(t){
   if(S.over)return false;
   if(S.turn!=='you' && !(MODE==='2p' && S.turn==='a'))return false;
   if(S.phase==='expand')return !t.owner;
-  return t.owner&&t.owner!=='you';
+  return t.owner!==S.turn && adjacentToOwned(S.turn).indexOf(t)>-1;
 }
 function pick(id){
   const t=T.find(x=>x.id===id);
@@ -249,19 +270,18 @@ function afterPlayer(){
   }),700);}),700);
 }
 function botTurn(who,done){
-  const targets=T.filter(t=>!t.castle&&(S.phase==='expand'?!t.owner:t.owner&&t.owner!==who));
-  const castles=T.filter(t=>t.castle&&t.owner&&t.owner!==who);
-  if(!targets.length&&!castles.length){done();return;}
-  const t=targets.length?targets[rnd(targets.length)]:(castles.length?castles[rnd(castles.length)]:null);
-  if(!t){done();return;}
+  let targets=adjacentToOwned(who);
+  if(!targets.length)targets=T.filter(t=>!t.owner);
+  if(!targets.length){done();return;}
+  const t=targets[rnd(targets.length)];
   const ok=Math.random()<0.45;
   if(ok){
     if(t.castle){t.hits=(t.hits||0)+1;S.score[who]+=300;
-      if(t.hits>=3){t.owner=who;t.hits=0;S.score[who]+=1000;log(NAMES[who]+' أسقط '+t.n);}
-      else log(NAMES[who]+' ضرب '+t.n);
-    }else{t.owner=who;S.score[who]+=t.pts;log(NAMES[who]+' خد '+t.n);}
+      if(t.hits>=3){t.owner=who;t.hits=0;S.score[who]+=1000;log(nameOf(who)+' أسقط '+t.n);}
+      else log(nameOf(who)+' ضرب '+t.n);
+    }else{t.owner=who;S.score[who]+=t.pts;log(nameOf(who)+' خد '+t.n);}
   }else{
-    log(NAMES[who]+' فشل في '+t.n);
+    log(nameOf(who)+' فشل في '+t.n);
   }
   render();
   done();
@@ -271,7 +291,7 @@ function checkEnd(){
   const mine=T.filter(t=>t.owner==='you').length;
   const others=T.filter(t=>t.owner&&t.owner!=='you').length;
   const enemyCastles=T.filter(t=>t.castle&&t.owner&&t.owner!=='you').length;
-  const myCastle=T.find(t=>t.castle&&t.id===102);
+  const myCastle=T.find(t=>t.castle&&t.n==='القاهرة');
   if(enemyCastles===0||others===0){S.over=true;endScreen(true);return true;}
   if(myCastle.owner!=='you'){S.over=true;endScreen(false);return true;}
   if(S.round>16){
@@ -293,8 +313,14 @@ function endScreen(win){
    + '<p class="end-sub">'+(win?'إمبراطوريتك بقت الأكبر في المنطقة':'الخصم كان أسرع… جرّب تاني')+'</p>'
    + '<div class="end-rows">'+(MODE==='2p'?['you','a']:['you','a','b']).map(p=>'<div class="end-row"><span style="color:'+COL[p]+'">'+nameOf(p)+'</span><b>'+ar(S.score[p])+' نقطة</b></div>').join('')+'</div>'
    + '<p class="end-note">'+ar(T.filter(t=>t.owner==='you').length)+' إقليم · لعبت '+ar(S.round)+' جولة · مجموعك '+ar(S.score.you)+' نقطة</p>'
-   + '<button class="play" id="again">العب تاني</button></div>';
+   + '<button class="play" id="again">العب تاني</button>'
+   + '<button class="share" id="share">شارك نتيجتك</button></div>';
   $('#again').onclick=()=>{newGame();render();};
+  $('#share').onclick=async()=>{
+    const txt='لعبت سيف المعرفة — تالتة إعدادي، وجبت '+ar(S.score.you)+' نقطة في '+ar(S.round)+' جولة. العب معايا: https://shazly-arabic.github.io/sayf-almarifa-3prep/';
+    try{ if(navigator.share){ await navigator.share({title:'سيف المعرفة',text:txt}); return; } }catch(e){}
+    try{ await navigator.clipboard.writeText(txt); toast('النتيجة اتنسخت — الصقها في واتساب'); }catch(e){ toast('مش قادر أشارك من المتصفح ده'); }
+  };
 }
 
 /* ---------- البداية ---------- */

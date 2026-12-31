@@ -179,11 +179,22 @@ h1{font-family:Lalezar,cursive;margin:0}
 .modes{display:flex;gap:8px;margin:14px 0 0}
 .mode{flex:1;padding:10px;border-radius:12px;border:1.5px solid #5A3A18;background:#2E1A0B;color:#D9C6A6;font-family:inherit;font-size:.8rem;cursor:pointer}
 .mode.on{border-color:var(--gold);color:#2A1607;background:linear-gradient(180deg,#F6DA96,#E0B34F);font-weight:700}
+
+.map{display:block;width:100%;height:auto}
+.rgn{cursor:default}
+.rgn.can{cursor:pointer}
+.rgn.can:active{opacity:.85}
+.rgn-n{font-family:'IBM Plex Sans Arabic',sans-serif;font-size:9.5px;font-weight:700;fill:#FFF3DC;paint-order:stroke;stroke:rgba(20,10,4,.55);stroke-width:2.4px}
+.rgn-p{font-family:'IBM Plex Sans Arabic',sans-serif;font-size:8px;fill:#F6DA96;paint-order:stroke;stroke:rgba(20,10,4,.5);stroke-width:2px}
+.rgn-h{font-size:7px;fill:#F6DA96}
+.share{display:block;width:100%;margin:10px auto 0;padding:13px;border-radius:14px;border:1.5px solid var(--gold);
+  background:transparent;color:var(--gold);font-family:inherit;font-size:.95rem;cursor:pointer}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <div id="modal" hidden></div>
+<script src="egmap.js"></script>
 <script src="qbank.js"></script>
 <script src="game.js"></script>
 </body>
