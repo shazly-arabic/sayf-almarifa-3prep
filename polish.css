@@ -1,0 +1,80 @@
+/* ============================================================
+   طبقة تحديث الشكل: نفس هيكل الأصل، تنفيذ أنعم وأحدث.
+   لا تغيّر أي مقاس أو ترتيب — تدرجات وظلال وحركة فقط.
+   ============================================================ */
+:root{
+  --sh1:0 1px 0 rgba(255,255,255,.07) inset, 0 2px 4px rgba(0,0,0,.45);
+  --sh2:0 1px 0 rgba(255,255,255,.08) inset, 0 6px 14px rgba(0,0,0,.45), 0 14px 30px rgba(0,0,0,.35);
+  --sh3:0 1px 0 rgba(255,255,255,.10) inset, 0 10px 24px rgba(0,0,0,.55), 0 24px 60px rgba(0,0,0,.45);
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+/* ---------- الردهة ---------- */
+.dash{background:
+  radial-gradient(120% 80% at 50% -10%, rgba(120,72,30,.55), transparent 60%),
+  radial-gradient(90% 60% at 50% 110%, rgba(60,32,10,.65), transparent 65%),
+  linear-gradient(#1B0F07,#120A04 55%,#0B0603);}
+.dtop{background:linear-gradient(180deg,rgba(70,38,16,.92),rgba(33,18,7,.92));
+  box-shadow:0 1px 0 rgba(255,215,140,.10) inset, 0 8px 20px rgba(0,0,0,.55)}
+.dtitle{letter-spacing:.2px;text-shadow:0 1px 0 #000,0 0 18px rgba(250,204,21,.35)}
+.dlive{border-radius:999px;background:rgba(24,14,6,.7);box-shadow:0 1px 0 rgba(255,255,255,.05) inset}
+/* المحتوى لا يبدأ مخفيًا أبدًا */
+.lcard,.parch{opacity:1}
+.lcard{
+  background:linear-gradient(160deg,#482B16,#2A1609 55%,#1B0E05);
+  box-shadow:var(--sh2);
+  transition:transform .25s var(--ease), box-shadow .25s var(--ease), border-color .25s var(--ease);
+  animation:rise .32s var(--ease) both;
+}
+.lcard::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(120% 90% at 50% -20%,rgba(255,214,140,.12),transparent 55%)}
+.lcard:hover{transform:translateY(-3px);box-shadow:var(--sh3);border-color:#A16207}
+.lcard:active{transform:translateY(0) scale(.995)}
+.lcard:nth-child(1){animation-delay:.02s}.lcard:nth-child(2){animation-delay:.06s}
+.lcard:nth-child(3){animation-delay:.10s}.lcard:nth-child(4){animation-delay:.14s}
+.lcard:nth-child(5){animation-delay:.18s}.lcard:nth-child(6){animation-delay:.22s}
+@keyframes rise{from{transform:translateY(10px)}to{transform:none}}
+.lart{filter:drop-shadow(0 3px 6px rgba(0,0,0,.55));transition:transform .25s var(--ease)}
+.lcard:hover .lart{transform:translateY(-2px) scale(1.04)}
+.lbtn{box-shadow:var(--sh1);transition:filter .2s var(--ease),box-shadow .2s var(--ease),transform .12s var(--ease)}
+.lbtn:hover{filter:brightness(1.12) saturate(1.05);box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 8px 18px rgba(0,0,0,.5)}
+.lbtn:active{transform:translateY(1px);filter:brightness(.95)}
+.lbtn:focus-visible,.spill:focus-visible,.dbtn:focus-visible,.psub:focus-visible,.ptel:focus-visible{
+  outline:2px solid #FDE68A;outline-offset:2px}
+.spill{box-shadow:var(--sh1);transition:background .2s var(--ease),transform .12s var(--ease),box-shadow .2s var(--ease)}
+.spill:hover{background:#4A2C14;box-shadow:var(--sh2)}
+.spill:active{transform:translateY(1px)}
+.dbtn{transition:filter .2s var(--ease),transform .12s var(--ease)}
+.dbtn:hover{filter:brightness(1.18)}
+.dbtn:active{transform:translateY(1px)}
+.dchip{transition:transform .2s var(--ease)}
+.dchip:hover{transform:translateY(-2px)}
+.dgold button{transition:filter .2s var(--ease),transform .12s var(--ease)}
+.dgold button:hover{filter:brightness(1.15)}
+.dgold button:active{transform:translateY(1px)}
+/* ---------- السؤال التقديري ---------- */
+.parch{box-shadow:0 2px 0 rgba(255,255,255,.35) inset,0 20px 45px rgba(0,0,0,.7),0 40px 90px rgba(0,0,0,.55);
+  animation:pop .26s var(--ease) both}
+@keyframes pop{from{transform:translateY(12px) scale(.985)}to{transform:none}}
+.pin{transition:border-color .2s var(--ease),box-shadow .2s var(--ease),background .2s var(--ease)}
+.pin:focus{outline:none;border-color:#B45309;background:#FFFDF6;box-shadow:0 0 0 3px rgba(250,204,21,.45)}
+.psub{box-shadow:0 2px 0 #8A4B0C,0 6px 14px rgba(0,0,0,.35);
+  transition:filter .2s var(--ease),transform .12s var(--ease),box-shadow .2s var(--ease)}
+.psub:hover{filter:brightness(1.07)}
+.psub:active{transform:translateY(1px);box-shadow:0 1px 0 #8A4B0C}
+.ptel{box-shadow:0 2px 0 #04364F,0 6px 14px rgba(0,0,0,.35);
+  transition:filter .2s var(--ease),transform .12s var(--ease)}
+.ptel:hover{filter:brightness(1.1)}
+.ptel:active{transform:translateY(1px)}
+.pbar2{box-shadow:0 1px 0 rgba(255,255,255,.05) inset,0 4px 10px rgba(0,0,0,.4);
+  transition:box-shadow .25s var(--ease),transform .25s var(--ease)}
+.pbar2 .pmain{transition:filter .3s var(--ease)}
+.preport{transition:filter .2s var(--ease),transform .12s var(--ease)}
+.preport:hover{filter:brightness(1.12)}
+/* ---------- الساحة ---------- */
+.atop{box-shadow:0 1px 0 rgba(255,214,140,.10) inset,0 10px 24px rgba(0,0,0,.6)}
+.apcard{transition:box-shadow .25s var(--ease),transform .25s var(--ease)}
+.apcard.on{box-shadow:0 0 0 1px rgba(250,204,21,.5) inset,0 0 22px rgba(250,204,21,.45)}
+.apcard:hover{transform:translateY(-1px)}
+.adk2{transition:transform .2s var(--ease),filter .2s var(--ease)}
+.adk2:hover{transform:translateY(-2px);filter:brightness(1.12)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
