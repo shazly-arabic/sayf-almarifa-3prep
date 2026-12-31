@@ -90,7 +90,7 @@ window.menu=function(){
   document.querySelectorAll('.lcard').forEach(c=>{
     c.onclick=()=>{
       const go=c.dataset.go;
-      if(go==='play'){G().newGame();showEstimation();return;}
+      if(go==='play'){window.__UI_HOLD=true;G().newGame();showEstimation();return;}
       if(window.showPanel)window.showPanel(go); else G().panel(go);
     };
   });
@@ -195,6 +195,7 @@ window.finishEst=function(){
 
 /* ---------- شاشة الخريطة على مرجع المستر ---------- */
 window.showMap=function(winner){
+  const S0=gs(); if(S0)S0.turn='you';
   recompute();
   const S=G().S, T=G().T;
   const num=v=>String(v).replace(/\B(?=(\d{3})+(?!\d))/g,',');

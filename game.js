@@ -308,6 +308,7 @@ function afterPlayer(){
   }),700);}),700);
 }
 function botTurn(who,done){
+  if(window.__UI_HOLD){done();return;}
   let targets=adjacentToOwned(who);
   if(!targets.length)targets=T.filter(t=>!t.owner);
   if(!targets.length){done();return;}
