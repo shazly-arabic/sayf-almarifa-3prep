@@ -218,7 +218,7 @@ function render(){
   const pbox=(p)=>{const lands=T.filter(t=>t.owner===p).length;
     return '<div class="pbox'+(S.turn===p?' turn':'')+'" style="--c:'+COL[p]+'">'
       + '<div class="pb-top2"><b>'+nameOf(p).replace('فارس المعرفة','أنت')+'</b><span>'+ar(S.score[p])+'</span></div>'
-      + '<div class="pbar"><i style="width:'+Math.min(100,Math.round(lands/27*100))+'%"></i><span class="q3">'+(lands?ar(lands)+' إقليم':'???')+'</span><em>🏰</em></div></div>';};
+      + '<div class="pbar"><i style="width:'+Math.min(100,Math.round(lands/27*100))+'%"></i><span class="q3">'+(lands?ar(lands)+' إقليم':'???')+'</span><em>""</em></div></div>';};
   $('#app').innerHTML=''
    + '<header class="hud">'
    +   '<button class="sound" id="snd">'+(voiceOn?'🔊':'🔇')+'</button>'
@@ -369,7 +369,7 @@ function showEstimation(){
    + '<div class="esttrack"><i id="estfill"></i></div>'
    + '<div class="estrow"><input id="estin" inputmode="numeric" autocomplete="off" placeholder="اكتب رقمك التقديري مثل: ١٩٩١"><button class="estbtn" id="estok">تأكيد الإجابة</button></div>'
    + '<div class="estwho" id="estwho">'+(humans.length>1?('دور '+nameOf(humans[0])):'')+'</div>'
-   + '<div class="estbars">'+seats.map(p=>'<div class="estbar" data-p="'+p+'" style="--c:'+ESTCOL[p]+'"><i></i><span class="q3">???</span><em>🏰</em></div>').join('')+'</div>'
+   + '<div class="estbars">'+seats.map(p=>'<div class="estbar" data-p="'+p+'" style="--c:'+ESTCOL[p]+'"><i></i><span class="q3">???</span><em>""</em></div>').join('')+'</div>'
    + '<div class="estfoot"><span class="estpill2">معرفة واستراتيجية</span><i>الأقرب للرقم الصحيح يختار أرضه الأول</i></div>'
    + '</div>';
   $('#app').appendChild(ov);
@@ -462,14 +462,14 @@ function panel(kind){
   m.onclick=e=>{if(e.target===m)m.remove();};
 }
 function menu(){
-  const pw=[['الرماة','٦','🏹'],['تجديد','٤','⚙️'],['المنظار','٥','🔭'],['مناورة','٢','🪄'],['المدفع','٥','💣']];
+  const pw=[['الرماة','٦'],['تجديد','٤'],['المنظار','٥'],['مناورة','٢'],['المدفع','٥']];
   $('#app').innerHTML=''
    + '<div class="hub">'
    +   '<div class="hubtop">'
-   +     '<div class="ht-r"><span class="av">🛡️</span><b>فارس المعرفة</b><i>المستوى <em>٢٣</em></i></div>'
-   +     '<div class="ht-l"><span class="ars">🏰 ترسانة الملوك والفتوحات 👑</span><span class="troph">👑 <b>٣</b> · 🏆 <b>١</b></span></div>'
+   +     '<div class="ht-r"><span class="av">'+ICO.castle+'</span><b>فارس المعرفة</b><i>المستوى <em>٢٣</em></i></div>'
+   +     '<div class="ht-l"><span class="ars">ترسانة الملوك والفتوحات</span><span class="troph">جوائز <b>٣</b> · أوسمة <b>١</b></span></div>'
    +   '</div>'
-   +   '<div class="hubhead"><button class="exitbtn">خروج من اللعبة</button><div class="htitle"><span>♪</span><b>سيف المعرفة</b><span>🎙</span></div></div>'
+   +   '<div class="hubhead"><button class="exitbtn">خروج من اللعبة</button><div class="htitle"><b>سيف المعرفة</b></div></div>'
    +   '<p class="hubsub">لعبة فردية: تحدّ قادة الكمبيوتر في المعرفة والاستراتيجية</p>'
    +   '<div class="hcards">'
    +     '<button class="hcard" data-go="castle"><span class="hic">'+ICO.castle+'</span><b>قلعتي</b></button>'
@@ -479,9 +479,10 @@ function menu(){
    +     '<button class="hcard orange" data-go="rank"><span class="hic">'+ICO.medal+'</span><b>الترتيب</b></button>'
    +     '<button class="hcard red" data-go="clan"><span class="hic">'+ICO.flag+'</span><b>عشيرة</b></button>'
    +   '</div>'
-   +   '<div class="hubrow"><span>❓ المساعدة</span><span>⚙️ الإعدادات</span><span>👥 منذ الأصدقاء</span><span>🎯 مهمات ٢</span><span>🗂️ الأسئلة المستضافة</span></div>'
-   +   '<div class="hubtools"><span class="ht-ico">📜</span><span class="ht-ico">✂️</span><span class="ht-ico">💎</span><span class="ht-ico">👑</span><span class="ht-ico">🛡️</span>'
-   +     pw.map(p=>'<span class="htool"><em>'+p[1]+'</em> '+p[0]+' '+p[2]+'</span>').join('')
+   +   '<div class="hubrow"><span>المساعدة</span><span>الإعدادات</span><span>الأصدقاء</span><span>مهمات ٢</span></div>'
+   +   '<div class="hubtools">'
+   +     '<span class="ht-ico">'+ICO.flag+'</span><span class="ht-ico">'+ICO.sword+'</span><span class="ht-ico">'+ICO.store+'</span><span class="ht-ico">'+ICO.cup+'</span><span class="ht-ico">'+ICO.castle+'</span>'
+   +     pw.map(p=>'<span class="htool"><em>'+p[1]+'</em> '+p[0]+'</span>').join('')
    +   '</div>'
    +   '<button class="livebtn">بيت المعركة المباشر</button>'
    + '</div>';

@@ -267,7 +267,8 @@ h1{font-family:Lalezar,cursive;margin:0}
 .exitbtn{background:linear-gradient(180deg,#8E2B22,#5E1813);color:#FFE3C9;border:1px solid rgba(232,196,111,.4);border-radius:8px;padding:5px 9px;font:inherit;font-size:.6rem}
 .htitle{display:flex;align-items:center;gap:6px;color:#FFE9B0;font-size:1rem}.htitle b{font-size:1.05rem}
 .hubsub{font-size:.6rem;color:#C9AE84;text-align:center;margin:0}
-.hcards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;flex:1;align-content:stretch}
+.hcard{min-height:118px;max-height:118px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border-radius:12px}
+.hcards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-content:start}
 .hcard{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:linear-gradient(180deg,#3B2412,#241408);border:1.5px solid rgba(232,196,111,.5);border-radius:10px;padding:10px 6px;font:inherit;color:#FFE9B0;box-shadow:inset 0 1px 0 rgba(255,233,176,.12)}
 .hcard .hic{font-size:1.5rem;line-height:1;display:block;width:26px;height:26px;color:currentColor}.hcard .hic svg{width:26px;height:26px}
 .hcard b{font-size:.62rem}
@@ -278,6 +279,8 @@ h1{font-family:Lalezar,cursive;margin:0}
 .hubrow{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;font-size:.52rem;color:#D9C6A6}
 .hubrow span{background:rgba(255,233,176,.07);border:1px solid rgba(232,196,111,.25);border-radius:99px;padding:3px 7px}
 .hubtools{display:flex;flex-wrap:wrap;gap:5px;align-items:center;justify-content:center;background:linear-gradient(180deg,#2E1A0B,#1D1006);border:1px solid rgba(232,196,111,.3);border-radius:8px;padding:5px}
+.ht-ico svg{width:20px;height:20px}
+.av svg{width:22px;height:22px}
 .ht-ico{font-size:.85rem}
 .htool{font-size:.52rem;color:#F3E3C3;background:rgba(232,196,111,.12);border:1px solid rgba(232,196,111,.3);border-radius:6px;padding:2px 5px;display:inline-flex;align-items:center;gap:3px}
 .htool em{font-style:normal;background:#B3352F;color:#FFF3DC;border-radius:99px;padding:0 4px;font-size:.5rem}
