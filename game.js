@@ -35,7 +35,7 @@ function newGame(){
      power:{fifty:1,sage:1,freeze:1},used:0,over:false,qi:0,queue:[]};
   QB=shuffle(window.QBANK||[]);
   const eg=T.find(t=>t.n==='مصر');
-  VIEW.k=1;VIEW.x=0;VIEW.y=0;
+  VIEW.k=1.6;VIEW.x=Math.round(500-560*VIEW.k);VIEW.y=Math.round(250-250*VIEW.k);
 }
 function myLands(p){return T.filter(t=>t.owner===p);}
 function adjacentToOwned(p){
@@ -44,7 +44,7 @@ function adjacentToOwned(p){
   return out;
 }
 function buildLattice(){return null;}
-let VIEW={k:1,x:0,y:0},DRAG=null,DRAGGED=false;
+let VIEW={k:1.6,x:0,y:0},DRAG=null,DRAGGED=false;
 function mapSVG(){
   const placed=[];
   T.filter(t=>t.castle).forEach(t=>{placed.push([t.cx-30,t.cy-48,t.cx+30,t.cy+4]);});
@@ -72,7 +72,7 @@ function mapSVG(){
       + (t.castle?'<text class="rgn-h" x="'+t.cx+'" y="'+(t.cy+44)+'">'+('●'.repeat(t.hits||0))+'</text>':'')
       + '</g>';
   }).join('');
-  return '<svg class="map" id="mapsvg" style="height:auto!important;max-height:none" viewBox="0 0 1000 500" preserveAspectRatio="xMidYMid meet">'
+  return '<svg class="map" id="mapsvg"  viewBox="0 0 1000 500" preserveAspectRatio="xMidYMid slice">'
    + '<defs>'
    + '<linearGradient id="pLand" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E9D5AB"/><stop offset="1" stop-color="#CDB183"/></linearGradient>'
    + '<linearGradient id="pSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B4A5E"/><stop offset="1" stop-color="#0F2E3C"/></linearGradient>'

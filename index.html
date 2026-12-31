@@ -151,7 +151,7 @@ h1{font-family:var(--disp);margin:0}
 .pwbtn:disabled{opacity:.4}
 
 /* الخريطة كخريطة مرسومة */
-.mapwrap{background:linear-gradient(180deg,#1B4A5E,#0F2E3C);position:relative;width:100%;flex:0 0 auto!important;align-self:center;height:auto!important;max-height:none;height:calc((100vw - 26px)/2)!important;min-height:170px;border-radius:12px;overflow:hidden;border:1.5px solid rgba(232,196,111,.45)}
+.mapwrap{background:linear-gradient(180deg,#1B4A5E,#0F2E3C);position:relative;width:100%;height:calc(100dvh - 330px)!important;min-height:330px;flex:0 0 auto!important;border-radius:12px;overflow:hidden;border:1.5px solid rgba(232,196,111,.45)}
 .mapwrap::before{content:"";position:absolute;inset:6px;border-radius:16px;border:1px dashed rgba(232,196,111,.18);pointer-events:none}
 .board{gap:6px;margin:0;grid-template-columns:repeat(3,1fr)}
 .terr{border-radius:14px 18px 12px 20px;border:1.5px solid rgba(0,0,0,.5);min-height:92px;
@@ -253,7 +253,7 @@ h1{font-family:var(--disp);margin:0}
 .zoomers{position:absolute;inset-inline-end:14px;top:14px;display:flex;flex-direction:column;gap:6px;z-index:5}
 .zoomers button{width:30px;height:30px;border-radius:8px;border:1px solid rgba(232,196,111,.5);background:rgba(30,17,8,.8);color:#FFE9B0;font-size:1rem;line-height:1;font-family:inherit}
 .zoomers button:active{background:rgba(232,196,111,.3)}
-.map{display:block;width:100%;height:auto!important;touch-action:none}
+.map{display:block;width:100%;height:100%!important;touch-action:none}
 
 .hub{background:radial-gradient(120% 90% at 50% 0%,#3A2210,#1B0F06 70%);border:1px solid rgba(232,196,111,.35);border-radius:14px;padding:8px;display:flex;flex-direction:column;gap:8px;min-height:calc(100dvh - 18px)}
 .hubtop{display:flex;align-items:center;justify-content:space-between;gap:6px;background:linear-gradient(180deg,#2E1A0B,#1D1006);border:1px solid rgba(232,196,111,.35);border-radius:8px;padding:5px 8px;font-size:.6rem;color:#F3E3C3}
