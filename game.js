@@ -48,7 +48,7 @@ let VIEW={k:1,x:0,y:0},DRAG=null,DRAGGED=false;
 function mapSVG(){
   const placed=[];
   T.filter(t=>t.castle).forEach(t=>{placed.push([t.cx-30,t.cy-48,t.cx+30,t.cy+4]);});
-  const cands=T.filter(t=>t.castle||(VIEW.k>1.35&&t.big)).slice().sort((a,b)=>((b.a||0)-(a.a||0)));
+  const cands=T.filter(t=>VIEW.k>1.3&&(t.castle||t.big)).slice().sort((a,b)=>((b.a||0)-(a.a||0)));
   const LAB={};
   cands.forEach(t=>{
     const off=LABEL_OFF[t.n]||[0,0];
@@ -365,7 +365,7 @@ function showEstimation(){
   render();
   const ov=el('div','estov');ov.id='estov';
   ov.innerHTML=''
-   +'<div class="esttop"><b id="estsec">'+ar(20)+'</b><span>المرحلة الأولى: أجب بدقة على السؤال التقديري لتفوز بأسبقية اختيار مواقع قلاعك وعاصمتك</span></div>'
+   +'<div class="esttop"><b id="estsec">'+ar(20)+'</b><span>المرحلة الأولى: جاوب السؤال التقديري بدقة عشان تختار مكان قلاعك الأول</span></div>'
    +'<div class="estcard">'
    + '<div class="esthead"><b>توزيع القلاع والأقاليم</b><span class="estpill">سؤال التقديري</span></div>'
    + '<p class="estq">'+q.q+'</p>'

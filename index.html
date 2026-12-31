@@ -149,7 +149,7 @@ h1{font-family:var(--disp);margin:0}
 .pwbtn:disabled{opacity:.4}
 
 /* الخريطة كخريطة مرسومة */
-.mapwrap{background:linear-gradient(180deg,#1B4A5E,#0F2E3C);position:relative;width:100%;flex:0 0 auto!important;align-self:center;height:auto!important;max-height:none;aspect-ratio:1000/500;min-height:240px;border-radius:12px;overflow:hidden;border:1.5px solid rgba(232,196,111,.45)}
+.mapwrap{background:linear-gradient(180deg,#1B4A5E,#0F2E3C);position:relative;width:100%;flex:0 0 auto!important;align-self:center;height:auto!important;max-height:none;height:calc((100vw - 26px)/2)!important;min-height:170px;border-radius:12px;overflow:hidden;border:1.5px solid rgba(232,196,111,.45)}
 .mapwrap::before{content:"";position:absolute;inset:6px;border-radius:16px;border:1px dashed rgba(232,196,111,.18);pointer-events:none}
 .board{gap:6px;margin:0;grid-template-columns:repeat(3,1fr)}
 .terr{border-radius:14px 18px 12px 20px;border:1.5px solid rgba(0,0,0,.5);min-height:92px;
@@ -225,7 +225,7 @@ h1{font-family:var(--disp);margin:0}
 
 /* مرحلة السؤال التقديري */
 .estov{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;gap:10px;padding:10px;background:rgba(24,14,6,.84);overflow:auto}
-.esttop{display:flex;align-items:center;gap:8px;width:100%;max-width:430px;background:#B3352F;color:#FFF3DC;border-radius:8px;padding:6px 8px;font-size:.62rem;line-height:1.35}
+.esttop{display:flex;align-items:center;gap:8px;width:100%;max-width:430px;background:#B3352F;color:#FFF3DC;border-radius:8px;padding:7px 9px;font-size:.72rem;font-weight:600;line-height:1.5}
 .esttop b{background:#FFF3DC;color:#8E1F1B;border-radius:6px;padding:1px 7px;font-size:.8rem}
 .estcard{width:100%;max-width:420px;background:#FBF3DF;border:2px solid #C9A24A;border-radius:14px;box-shadow:0 0 0 4px #7A4A1E,0 14px 30px rgba(0,0,0,.5);padding:12px;color:#2B1B0C;background-image:radial-gradient(rgba(160,120,60,.18) 1px,transparent 1px);background-size:9px 9px}
 .esthead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
@@ -276,7 +276,7 @@ h1{font-family:var(--disp);margin:0}
 .av svg{width:22px;height:22px}
 .ht-ico{width:34px;height:34px;display:grid;place-items:center;border-radius:9px;background:rgba(232,196,111,.12);border:1px solid rgba(232,196,111,.35);color:#FFE9B0}
 .htool{font-size:.52rem;color:#F3E3C3;background:rgba(232,196,111,.12);border:1px solid rgba(232,196,111,.3);border-radius:6px;padding:2px 5px;display:inline-flex;align-items:center;gap:3px}
-.htool em{font-style:normal;font-weight:700;font-size:.72rem;color:#fff;background:#8E2B22;border-radius:50%;min-width:17px;height:17px;display:inline-grid;place-items:center;padding:0 3px}
+.htool em{font-style:normal;font-weight:700;font-size:.72rem;color:#2B1B0C;background:#E8C46F;border-radius:50%;min-width:17px;height:17px;display:inline-grid;place-items:center;padding:0 3px}
 .livebtn{margin-top:auto;padding:24px 12px;border-radius:12px;border:1.5px solid rgba(232,196,111,.5);background:linear-gradient(180deg,#4A2C13,#2A1708);color:#FFE9B0;font-family:var(--disp);font-size:1.05rem;font-weight:700;cursor:pointer}
 
 .pmodal{position:fixed;inset:0;z-index:70;background:rgba(12,7,3,.8);display:grid;place-items:center;padding:16px}
