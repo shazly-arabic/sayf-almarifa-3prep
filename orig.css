@@ -327,3 +327,34 @@ html,body{overflow-x:hidden;max-width:100vw}
   opacity:.17;filter:blur(3px) sepia(.7) saturate(.6)}
 .estback .rgn-n{font-size:15px}
 @media(max-width:560px){.estback{opacity:.75}}
+
+/* ---------- شاشة الخريطة (مرجع المستر) ---------- */
+.mrow{display:flex;align-items:stretch;gap:.55rem;padding:.55rem .7rem .1rem;direction:rtl}
+.mcard{position:relative;flex:1;display:flex;align-items:center;gap:.45rem;height:3.1rem;
+  border-radius:.55rem;background:linear-gradient(180deg,#F7EBD2,#E4D0AC);
+  border:2px solid #6B3F16;box-shadow:0 6px 16px rgba(0,0,0,.5),0 1px 0 rgba(255,255,255,.6) inset;
+  overflow:hidden;padding-inline-start:.2rem}
+.mcard .mav{width:2.5rem;height:2.5rem;flex:none;display:grid;place-items:center;font-size:1.35rem;
+  background:radial-gradient(circle at 40% 30%,#FFF7E6,#D9C39A);border:2px solid #6B3F16;border-radius:.45rem}
+.mcard .mbar{flex:1;height:1.75rem;display:flex;align-items:center;justify-content:center;
+  border-radius:.3rem;box-shadow:0 1px 0 rgba(255,255,255,.35) inset}
+.mcard .mbar strong{color:#fff;font-size:.86rem;font-weight:900;text-shadow:0 1px 2px rgba(0,0,0,.55)}
+.mcard.blue .mbar{background:linear-gradient(#4E82C6,#2F5C99)}
+.mcard.green .mbar{background:linear-gradient(#5CB07C,#357C55)}
+.mcard.red .mbar{background:linear-gradient(#C9564F,#93332E)}
+.mcard .mcnt{position:absolute;bottom:.15rem;inset-inline-end:.25rem;background:#FFF6E3;color:#3A2208;
+  font-family:var(--mono2);font-size:.62rem;font-weight:900;border:1px solid #6B3F16;border-radius:.25rem;
+  padding:0 .3rem}
+.mmap{flex:1;min-height:0;position:relative;overflow:hidden;background:#3E8478;margin:.25rem .5rem .35rem;
+  border:4px solid #4A2810;border-radius:.6rem;box-shadow:0 12px 30px rgba(0,0,0,.55) inset,0 6px 18px rgba(0,0,0,.5)}
+.mmap svg.map{position:absolute;inset:0;width:100%!important;height:100%!important}
+.mmap .rgn{cursor:pointer;transition:filter .25s var(--ease)}
+.mmap .rgn:hover{filter:brightness(1.06)}
+@media(max-width:560px){
+  .mrow{gap:.35rem;padding:.35rem .4rem 0}
+  .mcard{height:2.6rem;gap:.3rem;padding-inline-start:.15rem}
+  .mcard .mav{width:2rem;height:2rem;font-size:1.05rem}
+  .mcard .mbar strong{font-size:.66rem}
+  .mcard .mcnt{font-size:.55rem}
+  .mmap{margin:.2rem .3rem .3rem;border-width:3px}
+}

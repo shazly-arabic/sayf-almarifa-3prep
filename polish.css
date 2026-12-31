@@ -78,3 +78,31 @@
 .adk2{transition:transform .2s var(--ease),filter .2s var(--ease)}
 .adk2:hover{transform:translateY(-2px);filter:brightness(1.12)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- شاشة التقدير على الموبايل: كارت بعرض الشاشة وصفوف متكوّمة ---------- */
+@media(max-width:560px){
+  .estov{padding:0;align-items:center}
+  .parch{width:100%;max-width:100%;border-radius:.5rem;border-width:3px;padding:.75rem .8rem .6rem}
+  .pq h3{font-size:1.3rem;line-height:1.45}
+  .pest{gap:.75rem;padding-top:.5rem}
+  .prow{flex-wrap:wrap;gap:.55rem}
+  .pin{flex:1 1 100%;height:3rem;font-size:1.22rem}
+  .pin::placeholder{font-size:.9rem}
+  .psub{flex:1 1 auto;height:3rem;font-size:1rem;justify-content:center}
+  .ptel{flex:1 1 auto;height:3rem;justify-content:center}
+  .pbar2{height:3.1rem}
+  .pbar2 .pmain{font-size:1.24rem}
+  .pfoot{height:auto;padding:.4rem 0}
+  .pmascot{font-size:2.6rem}
+}
+
+/* الاسم لازم يبان في كل شاشة، حتى على الموبايل */
+@media(max-width:560px){
+  .abrand{display:block!important;font-size:.82rem;white-space:nowrap}
+  .atop{gap:.3rem}
+  .mcard .mbar strong{letter-spacing:0}
+}
+@media(max-width:560px){
+  .abrand{font-size:.72rem;overflow:hidden;text-overflow:ellipsis;max-width:52vw}
+  .beta{display:none}
+}

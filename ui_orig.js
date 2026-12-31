@@ -188,7 +188,45 @@ window.finishEst=function(){
   setTimeout(()=>{
     const ov=$('#estov');if(ov)ov.remove();
     G().beginPlay(order[0]);
+    try{ window.showMap(order[0]); }catch(e){}
   },500+order.length*620+1400);
+};
+
+
+/* ---------- شاشة الخريطة على مرجع المستر ---------- */
+window.showMap=function(winner){
+  const S=G().S, T=G().T;
+  const num=v=>String(v).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+  const card=(cls,ava,name,score)=>'<div class="mcard '+cls+'">'
+    +'<span class="mav">'+ava+'</span>'
+    +'<span class="mbar"><strong>'+name+'</strong></span>'
+    +'<span class="mcnt">'+num(score)+'</span></div>';
+  const row='<div class="mrow">'
+    + card('blue','🛡️','أنت',S.score.you)
+    + card('green','🏹','زينب',S.score.a)
+    + card('red','🦅','لي',S.score.b)
+    +'</div>';
+  const map='<div class="mmap">'+window.MAPORIG(T)+'</div>';
+  document.querySelector('#app').innerHTML=
+    '<div class="arena"><header class="atop">'
+    + '<div class="abrand">سيف النماذج الاسترشادية</div>'
+    + '<div class="atools"><button class="dbtn cancel">👑 إلغاء ملكي</button>'
+    + '<button class="dbtn on">🎵</button><button class="dbtn on">🎙️</button>'
+    + '<button class="dbtn exit">🚪 خروج</button></div><span class="beta">BETA</span></header>'
+    + '<div class="astage"><b id="estsec">'+ar(20)+' ⏳</b>'
+    + '<span>المرحلة الثانية: وزّع قلاعك على الأقاليم — اضغط إقليمًا لتختاره</span>'
+    + '<span class="atick">المرحلة 1: توزيع القلاع</span></div>'
+    + row + map
+    + '<footer class="adock">'
+    + [['🔨','المطرقة','حذف خيارين','5'],['👥','مشاورة','رأي الجمهور','5'],['🔭','المنظار','كشف النطاق','5'],['⏳','تجميد الوقت','+10 ثوان','4']]
+        .map(c=>'<span class="adk2"><i class="ab">+99</i><i class="ai">'+c[0]+'</i>'
+         +'<span class="am"><strong>'+c[1]+'</strong><small>'+c[2]+'</small></span><i class="aq">'+c[3]+'</i></span>').join('')
+    + '<span class="adk">⛺ بيت المعركة المباشر</span></footer></div>';
+  const ex=document.querySelector('.dbtn.exit');
+  if(ex)ex.onclick=()=>{ if(confirm('ترجع لصفحة البداية؟')) menu(); };
+  document.querySelectorAll('.mmap .rgn').forEach(g=>{
+    g.addEventListener('click',()=>{ try{ if(window.__G.pick)window.__G.pick(g.dataset.t); }catch(e){} });
+  });
 };
 
 /* إعادة رسم الردهة بعد تجاوز الدوال القديمة */
