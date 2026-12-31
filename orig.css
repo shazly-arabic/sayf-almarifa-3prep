@@ -1,0 +1,230 @@
+@font-face{font-family:"NotoEmoji";src:url(emoji.woff2) format("woff2");font-display:swap;
+unicode-range:U+203C,U+2049,U+2122,U+2139,U+2194-21AA,U+231A-231B,U+2328,U+23CF,U+23E9-23FA,U+24C2,U+25AA-25AB,U+25B6,U+25C0,U+25FB-25FE,U+2600-27BF,U+2934-2935,U+2B05-2B07,U+2B1B-2B1C,U+2B50,U+2B55,U+3030,U+303D,U+3297,U+3299,U+FE0F,U+1F000-1FAFF}
+/* ============================================================
+   نسخة مطابقة للأصل — القيم مستخرجة من اللعبة الأصلية نفسها
+   (getComputedStyle على عناصرها: الألوان، الحواف، المقاسات، الخطوط)
+   الأساس: 17px = 1rem، والمقاسات محوّلة من px المقاسة.
+   ============================================================ */
+:root{
+  --wood-900:#170D06; --wood-800:#201006; --wood-700:#3D2412; --wood-600:#5C3517;
+  --brown-800:#78350F; --brown-700:#854D0E; --brown-600:#92400E;
+  --gold-200:#FEF08A; --gold-300:#FDE047; --gold-400:#FACC15; --gold-600:#D97706;
+  --parch:#FBF0D9; --parch-dot:#EDDAB8; --ink:#1C1917;
+  --mono2:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --ui:"NotoEmoji","Alexandria","IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+}
+html{font-size:17px}
+@media(max-width:560px){html{font-size:13.2px}}
+
+/* ---------- هيكل الردهة ---------- */
+.dash{position:relative;display:flex;flex-direction:column;min-height:100dvh;
+  background:radial-gradient(circle at 50% 30%,#2E1A0B,#170D06);
+  border:5px solid #4A2810;color:#F8FAFC;font-family:var(--ui);direction:rtl}
+.dtop{display:flex;align-items:center;justify-content:space-between;gap:.7rem;padding:.3rem .8rem;
+  background:linear-gradient(#42240C,#291507,#1F0F04);border-bottom:1px solid var(--brown-800)}
+.dprof{display:flex;align-items:center;gap:.47rem;border:1px solid var(--brown-700);border-radius:.59rem;
+  padding:.24rem .61rem;background:linear-gradient(#2B1709,#180C05);min-width:9.8rem}
+.dav{width:2.35rem;height:2.35rem;display:grid;place-items:center;border-radius:.47rem;
+  background:#1E1207;border:1px solid var(--brown-700);font-size:1.15rem;overflow:hidden}
+.dav img{width:100%;height:100%;object-fit:cover}
+.dpm{display:flex;flex-direction:column;gap:.1rem;min-width:0}
+.dpn{display:flex;align-items:center;gap:.2rem}
+.dpn strong{font-size:.76rem;font-weight:800;color:var(--gold-200);white-space:nowrap}
+.dpn button{background:none;border:0;font-size:.6rem;color:var(--gold-300);cursor:pointer}
+.dlvl{display:flex;align-items:center;gap:.2rem;font-size:.6rem;color:#E7C97E}
+.dlvl .lvlv{font-family:var(--mono2);font-weight:900;color:#fff}
+.dxp{height:.2rem;border-radius:99px;background:#3B2A16;overflow:hidden}
+.dxp i{display:block;height:100%;width:62%;background:linear-gradient(90deg,#FACC15,#22C55E)}
+
+.dcrest{display:flex;flex-direction:column;align-items:center;gap:.14rem;background:#2B1709;
+  border:1px solid var(--brown-700);border-radius:.59rem;padding:.19rem .61rem}
+.cbanner{font-size:.56rem;font-weight:800;color:var(--gold-300);white-space:nowrap}
+.cslots{display:flex;align-items:center;gap:.24rem}
+.cslot{width:1.1rem;height:1.1rem;display:grid;place-items:center;border-radius:.24rem;
+  background:#1B0F05;border:1px solid var(--brown-700);font-size:.62rem}
+.cslot.on{box-shadow:0 0 0 1px rgba(250,204,21,.35) inset}
+.cgate{position:relative;width:1.1rem;height:1.1rem;display:grid;place-items:center;border-radius:.24rem;
+  background:#1B0F05;border:1px solid var(--brown-700);font-size:.6rem}
+.cgate span{position:absolute;top:-.35rem;inset-inline-start:-.35rem;background:#DC2626;color:#fff;
+  border:1px solid var(--gold-200);border-radius:99px;font-family:var(--mono2);font-size:.5rem;
+  font-weight:900;padding:0 .18rem}
+
+.dbrand{display:flex;align-items:center;gap:.6rem}
+.dtitle{font-family:"NotoEmoji","Amiri","Traditional Arabic",serif;font-size:1.18rem;font-weight:700;color:var(--gold-300);
+  text-shadow:0 1px 0 #000,0 0 12px rgba(250,204,21,.35);white-space:nowrap}
+.dbtn{height:1.75rem;min-width:1.75rem;padding:0 .4rem;border-radius:.35rem;border:1px solid var(--brown-700);
+  background:#2B1709;color:var(--gold-200);font-family:inherit;font-size:.62rem;font-weight:800;cursor:pointer}
+.dbtn.on{box-shadow:0 0 0 1px rgba(250,204,21,.4) inset}
+.dbtn.exit{background:linear-gradient(#991B1B,#7F1D1D);border-color:#EF4444;color:#FEE2E2}
+
+.dlive{display:flex;align-items:center;justify-content:center;gap:.42rem;height:1.41rem;
+  background:#0F0703;color:var(--gold-200);font-size:.68rem;padding:0 .8rem}
+.dlive .dot{width:.35rem;height:.35rem;border-radius:50%;background:#22C55E;box-shadow:0 0 6px #22C55E}
+
+.dstage{flex:1;display:grid;grid-template-columns:repeat(3,16.9rem);gap:.76rem;
+  align-content:center;justify-content:center;
+  padding:1.18rem 1.88rem;background:radial-gradient(rgba(120,53,15,.2),rgba(15,7,3,.95) 75%)}
+@media(max-width:560px){.dstage{grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;padding:.7rem .8rem}}
+.lcard{min-height:8.65rem}
+.lart,.cslot,.cgate,.davs i,.dchip .ci,.pav,.pmascot,.ava,.pflag,.tic{font-family:"NotoEmoji","Segoe UI Emoji","Apple Color Emoji",sans-serif}
+
+.lcard{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.56rem;
+  padding:.8rem .47rem;border:3px solid var(--brown-800);border-radius:.82rem;
+  background:linear-gradient(#3D2412,#201006);box-shadow:inset 0 1px 0 rgba(250,204,21,.12),0 6px 18px rgba(0,0,0,.5);
+  cursor:pointer;transition:transform .12s ease,box-shadow .12s ease}
+.lcard:active{transform:translateY(1px)}
+.lart{font-size:2.07rem;line-height:1;display:flex;align-items:center;gap:.2rem;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6))}
+.lclan .lart{position:relative}
+.cnum{font-family:var(--mono2);font-size:1.3rem;font-weight:900;color:#FDE68A}
+.lbtn{width:100%;max-width:12.76rem;height:2.53rem;border-radius:.47rem;font-family:inherit;
+  font-size:.83rem;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.28rem;
+  box-shadow:0 2px 0 rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.25)}
+.lbtn.gold{background:linear-gradient(#FACC15,#D97706);border:1px solid var(--gold-200);color:#170D06}
+.lbtn.brown{background:#5C3517;border:1px solid var(--brown-700);color:#FEF3C7}
+.lbtn.slate{background:#374151;border:1px solid #6B7280;color:#F3F4F6}
+.lbtn.red{background:#991B1B;border:1px solid #EF4444;color:#FEE2E2}
+.lbtn.amber{background:#B45309;border:1px solid #F59E0B;color:#FEF3C7}
+.lbtn.blue{background:#1E40AF;border:1px solid #3B82F6;color:#DBEAFE}
+
+.dsub{display:flex;align-items:center;justify-content:center;gap:.5rem;flex-wrap:wrap;padding:.5rem .8rem}
+.spill{display:inline-flex;align-items:center;gap:.33rem;height:2rem;padding:.33rem .85rem;border-radius:99px;
+  background:rgba(43,23,9,.85);border:1px solid var(--brown-800);color:var(--gold-200);
+  font-family:inherit;font-size:.71rem;font-weight:700;cursor:pointer}
+.spill .snb{background:#DC2626;color:#fff;border:1px solid var(--gold-200);border-radius:99px;
+  font-family:var(--mono2);font-size:.52rem;font-weight:900;padding:.05rem .3rem}
+
+.ddock{display:flex;align-items:center;justify-content:space-between;gap:.6rem;height:3.53rem;
+  padding:0 .8rem;background:linear-gradient(#291507,#150B04);border-top:1px solid var(--brown-800);direction:ltr}
+.davs{display:flex;gap:.24rem}
+.davs i{width:1.3rem;height:1.3rem;display:grid;place-items:center;border-radius:.3rem;background:#1B0F05;
+  border:1px solid var(--brown-700);font-size:.7rem;font-style:normal}
+.dchips{display:flex;align-items:center;gap:.9rem}
+.dchip{position:relative;display:flex;align-items:center;gap:.24rem;color:#FCD34D}
+.dchip .cb{position:absolute;top:-.5rem;inset-inline-start:-.3rem;background:#DC2626;color:#fff;
+  border:1px solid var(--gold-200);border-radius:99px;font-family:var(--mono2);font-size:.52rem;
+  font-weight:900;padding:.03rem .28rem;font-style:normal}
+.dchip .ci{font-size:.95rem;font-style:normal}
+.dchip .ct{font-size:.5rem;font-style:normal;color:#FCD34D;line-height:1.1}
+.dchip .cq{font-family:var(--mono2);font-size:.72rem;font-weight:900;color:#fff;font-style:normal}
+.dgold{display:flex;align-items:center;gap:.4rem;background:#1B0F05;border:1px solid var(--brown-700);
+  border-radius:.47rem;padding:.2rem .5rem}
+.dgold span{font-size:.55rem;color:#E7C97E}
+.dgold strong{font-family:var(--mono2);font-size:.85rem;color:var(--gold-300)}
+.dgold button{background:#15803D;border:1px solid #4ADE80;border-radius:.35rem;color:#F0FDF4;
+  font-family:inherit;font-size:.64rem;font-weight:800;padding:.19rem .42rem;cursor:pointer}
+
+/* ---------- هيكل ساحة المعركة ---------- */
+.arena{position:relative;display:flex;flex-direction:column;min-height:100dvh;background:#0F0703;
+  border:5px solid #4A2810;color:#F8FAFC;font-family:var(--ui);direction:rtl}
+.atop{display:flex;align-items:center;justify-content:space-between;gap:.6rem;height:3.53rem;
+  padding:0 .8rem;background:linear-gradient(#42240C,#291507,#1F0F04);border-bottom:1px solid var(--brown-800);z-index:5}
+.apcard{display:flex;align-items:center;gap:.35rem;border-radius:.47rem;padding:.2rem .45rem;
+  border:2px solid #1E40AF;background:#0B1526;min-width:5.6rem}
+.apcard.g{border-color:#15803D;background:#07130B}
+.apcard.r{border-color:#B91C1C;background:#160707}
+.apcard .ava{width:1.55rem;height:1.55rem;display:grid;place-items:center;border-radius:.3rem;font-size:.85rem;
+  background:#0F0703;border:1px solid var(--brown-700)}
+.apcard .pmeta{display:flex;flex-direction:column;line-height:1.15}
+.apcard .pn{font-size:.62rem;font-weight:800;color:#fff}
+.apcard .ps{font-family:var(--mono2);font-size:.6rem;font-weight:900;color:#FDE68A}
+.abrand{font-family:"NotoEmoji","Amiri",serif;font-size:1.15rem;font-weight:700;color:var(--gold-300);
+  text-shadow:0 1px 0 #000,0 0 12px rgba(250,204,21,.4)}
+.atools{display:flex;align-items:center;gap:.3rem}
+.astage{display:flex;align-items:center;gap:.5rem;height:1.41rem;padding:0 .8rem;background:#7F1D1D;
+  border-bottom:1px solid #B91C1C;color:#FEF3C7;font-size:.62rem;font-weight:700}
+.astage b{font-family:var(--mono2);font-size:.8rem;background:#FEF3C7;color:#7F1D1D;border-radius:.25rem;
+  padding:0 .4rem;display:inline-flex;align-items:center;gap:.2rem}
+.adock{display:flex;align-items:center;justify-content:center;gap:1rem;height:3.53rem;padding:0 .8rem;
+  background:linear-gradient(#291507,#150B04);border-top:1px solid var(--brown-800)}
+.adock .dchip{position:relative;display:flex;align-items:center;gap:.3rem}
+.adock .adk{background:#0F2A16;border:1px solid #22C55E;border-radius:99px;color:#BBF7D0;
+  font-size:.6rem;font-weight:800;padding:.15rem .5rem}
+
+/* ---------- كارت السؤال الورقي (الأصل) ---------- */
+.estov{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;
+  padding:.6rem;background:rgba(15,7,3,.55);overflow:auto}
+.parch{width:48.24rem;max-width:96vw;background:var(--parch);border:6px solid #4A2810;border-radius:.94rem;
+  box-shadow:0 20px 60px rgba(0,0,0,.95);color:var(--ink);padding:.8rem 1.18rem .47rem;
+  background-image:radial-gradient(var(--parch-dot) 1px,transparent 1px);background-size:10px 10px;direction:rtl}
+@media(max-width:560px){.parch{max-width:100vw;padding:.6rem .7rem .4rem;border-width:4px}}
+.pmeta{display:flex;align-items:center;gap:.6rem;padding-inline-start:1.88rem;position:relative}
+.pflag{position:absolute;inset-inline-start:0;top:-.1rem;width:2.3rem;height:2.7rem;background:#7E22CE;
+  border-radius:.24rem;display:grid;place-items:center;font-size:.95rem;color:#fff;
+  clip-path:polygon(0 0,100% 0,100% 78%,50% 100%,0 78%)}
+.ptag{background:var(--brown-800);color:var(--gold-200);border-radius:99px;font-size:.68rem;
+  font-weight:800;padding:.14rem .56rem;white-space:nowrap}
+.ptarget{color:var(--brown-800);font-size:.73rem;font-weight:900}
+.preport{margin-inline-start:auto;width:1.3rem;height:1.3rem;background:#D97706;border:1px solid var(--brown-800);
+  border-radius:.24rem;color:#fff;font-size:.7rem;font-weight:900;cursor:pointer;line-height:1}
+.pq{padding:.24rem 0 .38rem}
+.pq h3{margin:0;font-family:"NotoEmoji","IBM Plex Sans Arabic",var(--ui);font-size:1.13rem;font-weight:900;color:#292524;text-align:center;line-height:1.5}
+.prope{height:.47rem;border-radius:99px;background:var(--brown-800);overflow:hidden;position:relative}
+.prope i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#F59E0B,#EF4444);border-radius:99px;transition:width 1s linear}
+.prope span{position:absolute;top:-.5rem;inset-inline-start:0;font-size:.9rem}
+.pest{display:flex;flex-direction:column;gap:.7rem;padding-top:.6rem}
+.prow{display:flex;gap:.61rem;align-items:center}
+.pin{flex:1;min-width:0;height:2.7rem;background:#fff;border:2px solid var(--brown-800);border-radius:.59rem;
+  padding:0 .94rem;font-family:var(--mono2);font-size:1.08rem;font-weight:900;color:#170D06;direction:rtl}
+.pin::placeholder{font-family:var(--ui);font-size:.85rem;font-weight:700;color:#8A6A4A}
+.psub{height:2.7rem;padding:0 1.18rem;display:flex;align-items:center;gap:.38rem;border-radius:.59rem;
+  border:2px solid var(--brown-800);background:linear-gradient(#FACC15,#D97706);color:#170D06;
+  font-family:inherit;font-size:.89rem;font-weight:900;cursor:pointer;box-shadow:0 .12rem 0 #8A4B0C}
+.ptel{height:2.7rem;padding:0 .8rem;display:flex;align-items:center;gap:.47rem;border-radius:.59rem;
+  border:2px solid #0369A1;background:linear-gradient(#0284C7,#075985);color:#fff;cursor:pointer;font-family:inherit}
+.ptel .tic{font-size:1.32rem;line-height:1}
+.ptel .tmeta{display:flex;flex-direction:column;text-align:start}
+.ptel .tname{font-size:.68rem;font-weight:900}
+.ptel .thint{font-size:.55rem;color:#E0F2FE}
+.ptel .tbadge{background:#DC2626;border:1px solid var(--gold-200);border-radius:99px;color:#fff;
+  font-family:var(--mono2);font-size:.61rem;font-weight:900;padding:.05rem .33rem}
+.pbars{display:flex;flex-direction:column;gap:.52rem}
+.pbar2{display:flex;align-items:center;gap:.61rem;height:3.06rem;padding:.28rem .47rem;
+  background:#2B1709;border:2px solid var(--brown-800);border-radius:.59rem}
+.pbar2 .pav{width:2.24rem;height:2.24rem;display:grid;place-items:center;border-radius:.47rem;font-size:1.1rem;
+  background:#0F0703;border:2px solid #CA8A04}
+.pbar2 .ptime{display:flex;align-items:center;gap:.19rem;height:1.7rem;padding:.14rem .47rem;border-radius:99px;
+  background:#E7E5E4;border:1px solid #A8A29E;color:#1C1917;font-family:var(--mono2);font-size:.73rem;font-weight:800}
+.pbar2 .pmain{flex:1;min-width:0;height:2.24rem;display:flex;align-items:center;justify-content:flex-end;
+  padding:0 .94rem;border-radius:.47rem;color:#fff;font-family:var(--mono2);font-size:1.18rem;font-weight:900;
+  position:relative;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.pbar2.blue .pmain{background:linear-gradient(#60A5FA,#3B82F6);border:1px solid #60A5FA}
+.pbar2.green .pmain{background:linear-gradient(#4ADE80,#22C55E);border:1px solid #4ADE80}
+.pbar2.red .pmain{background:linear-gradient(#F87171,#EF4444);border:1px solid #F87171}
+.pbar2 .pfill{position:absolute;inset-inline-start:0;top:0;bottom:0;background:rgba(255,255,255,.35);border-radius:.47rem;transition:width .7s ease}
+.pbar2 .pval{position:relative;z-index:1}
+.pfoot{display:flex;align-items:center;justify-content:center;gap:.6rem;height:3.76rem;margin-top:.4rem}
+.pmascot{font-size:3rem;line-height:1}
+.pmotto{display:flex;flex-direction:column;align-items:center;gap:.15rem;background:#3D2412;
+  border:2px solid var(--brown-800);border-radius:.59rem;padding:.28rem 1.88rem .28rem 1.4rem}
+.pribbon{background:#991B1B;border:1px solid #EF4444;border-radius:.35rem;color:#fff;font-size:.77rem;
+  font-weight:900;padding:.09rem .94rem}
+.pmsub{color:var(--gold-300);font-size:.68rem;font-weight:800}
+
+/* إلغاء قيد عرض الحاوية القديم ليأخذ التصميم كامل الشاشة */
+#app{max-width:none!important;margin:0!important;padding:0!important}
+body{background:#0F0703!important}
+
+html,body{overflow-x:hidden;max-width:100vw}
+/* ضبط الموبايل: نفس العناصر بمقاسات أصغر بدون تغيير شكلها */
+@media(max-width:560px){
+  .dtop{gap:.35rem;padding:.25rem .5rem}
+  .dtitle{font-size:.9rem}
+  .dprof{min-width:0;padding:.2rem .35rem}
+  .dav{width:1.9rem;height:1.9rem}
+  .dpn strong{font-size:.66rem}
+  .dcrest{padding:.15rem .35rem}
+  .cbanner{display:none}
+  .cslot,.cgate{width:.95rem;height:.95rem;font-size:.55rem}
+  .dbtn{height:1.5rem;min-width:1.5rem;font-size:.55rem;padding:0 .25rem}
+  .dbtn.exit{font-size:0;padding:0 .3rem}
+  .dbtn.exit::after{content:"🚪";font-size:.7rem}
+  .dlive{font-size:.6rem;height:1.2rem}
+  .ddock{gap:.35rem;padding:0 .4rem}
+  .davs{display:none}
+  .dchips{gap:.45rem}
+  .dchip .ct{display:none}
+  .dgld span{display:none}
+  .dgold{padding:.15rem .35rem}
+  .dgold button{font-size:.55rem;padding:.15rem .3rem}
+  .spill{height:1.7rem;padding:.25rem .6rem;font-size:.62rem}
+}
