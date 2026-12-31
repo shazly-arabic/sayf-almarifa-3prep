@@ -400,3 +400,7 @@ html,body{overflow-x:hidden;max-width:100vw}
   .psiege{flex-wrap:wrap}
   .psiege .pshint{margin-inline-start:0}
 }
+
+/* الإيموجي في الشاشات الجديدة لازم ياخد خط الإيموجي */
+.pflag,.pav2,.pchip,.psiege i,.popt b,.preport{font-family:"NotoEmoji","Amiri",serif}
+.pchip,.psiege .pshint,.psiege .pslab,.pres .pname{font-family:"NotoEmoji","IBM Plex Sans Arabic",var(--ui)}
