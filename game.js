@@ -18,7 +18,7 @@ function say(line){
 
 /* ---------- الخريطة: خريطة العالم (Natural Earth) ---------- */
 const REGIONS=window.WORLDMAP||[];
-const CAPITALS={ 'مصر':'you', 'العراق':'a', 'أوروبا الغربية':'b' };
+const CAPITALS={ 'مصر':'you', 'تركيا':'a', 'فارس':'b' };
 const NAMES={you:'أنت',a:'الروم',b:'فارس المعرفة'};
 const COL={you:'#3F6FA8',a:'#B84A4A',b:'#4E9A6B'};
 let T=[],S={},QB=[],MODE='bot';
