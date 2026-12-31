@@ -11,10 +11,10 @@ const ar=v=>G().ar(v), rnd=v=>G().rnd(v), nameOf=v=>G().nameOf(v), say=v=>G().sa
 function dashHTML(){
   const cards=[
     ['castle','lcastle','🏰','قلعتي','slate'],
-    ['store','lshop','🦜 📦','المتجر','brown'],
-    ['play','lbattle','⚔️','إبدأ المعركة ✨','gold'],
-    ['hall','lhall','🪖 🛡️ 🏆','الرواق','blue'],
-    ['rank','lrank','🥇 🥈 🥉','الترتيب','amber'],
+    ['store','lshop','🦜','المتجر','brown'],
+    ['play','lbattle','⚔️','إبدأ المعركة','gold'],
+    ['hall','lhall','🏆','الرواق','blue'],
+    ['rank','lrank','🥇','الترتيب','amber'],
     ['clan','lclan','<span class="cnum">1</span>🚩','عشيرة','red']
   ];
   const chips=[['🔨','المطرقة','5'],['👥','مشاورة','5'],['🔭','المنظار','5'],['⏳','تجميد','4'],['🏹','الرماة','6']];
@@ -33,7 +33,7 @@ function dashHTML(){
    + '</header>'
    + '<div class="dlive"><span class="dot"></span><span>لعبة فردية: تحدّ قادة الكمبيوتر في المعرفة والاستراتيجية</span></div>'
    + '<main class="dstage">'+cards.map(c=>'<div class="lcard '+c[1]+'" data-go="'+c[0]+'">'
-       +'<div class="lart">'+c[2]+'</div><button class="lbtn '+c[4]+'">'+c[3]+'</button></div>').join('')+'</main>'
+       +'<div class="licon">'+c[2]+'</div><div class="lname">'+c[3]+'</div></div>').join('')+'</main>'
    + '<div class="dsub">'
    +   '<button class="spill">📜 الأسئلة المضافة</button>'
    +   '<button class="spill">🎯 مهمات <span class="snb">2</span></button>'
@@ -199,16 +199,23 @@ window.showMap=function(winner){
   recompute();
   const S=G().S, T=G().T;
   const num=v=>String(v).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+  const total=(T&&T.length)?T.length:1;
+  const share=p=>{const n=(T||[]).filter(t=>t.owner===p).length;return Math.round(n/total*100);};
   const card=(cls,ava,name,score)=>'<div class="mcard '+cls+'">'
-    +'<span class="mav">'+ava+'</span>'
-    +'<span class="mbar"><strong>'+name+'</strong></span>'
-    +'<span class="mcnt">'+num(score)+'</span></div>';
+    +'<span class="mtop"><span class="mav">'+ava+'</span><span class="mcnt">'+num(score)+'</span></span>'
+    +'<span class="mname">'+name+'</span>'
+    +'<span class="mbar"><i class="mfill" style="width:'+share(cls==='blue'?'you':(cls==='red'?'a':'b'))+'%"></i></span></div>';
   const row='<div class="mrow">'
     + card('blue','🛡️',nameOf('you'),S.score.you)
     + card('red','🏹',nameOf('a'),S.score.a)
     + card('green','🦅',nameOf('b'),S.score.b)
     +'</div>';
-  const map='<div class="mmap">'+window.MAPORIG(T)+'</div>';
+  const map='<div class="mmap">'+((window.MAPFLAT||window.MAPORIG)(T))
+    +'<div class="mlegend">'
+    + '<span class="ml"><i style="background:#3B82F6"></i>'+nameOf('you')+'</span>'
+    + '<span class="ml"><i style="background:#F43F5E"></i>'+nameOf('a')+'</span>'
+    + '<span class="ml"><i style="background:#10B981"></i>'+nameOf('b')+'</span>'
+    + '<span class="ml hint">اضغط إقليم للهجوم</span></div></div>';
   document.querySelector('#app').innerHTML=
     '<div class="arena"><header class="atop">'
     + '<div class="abrand">سيف النماذج الاسترشادية</div>'
