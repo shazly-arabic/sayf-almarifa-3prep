@@ -151,7 +151,7 @@ h1{font-family:Lalezar,cursive;margin:0}
 .pwbtn:disabled{opacity:.4}
 
 /* الخريطة كخريطة مرسومة */
-.mapwrap{position:relative;margin:10px 0;padding:10px;border-radius:20px;
+.mapwrap{position:relative;margin:8px 0;padding:0;overflow:hidden;height:56vh;min-height:300px;border-radius:20px;
   background:
     radial-gradient(120% 90% at 20% 0%,rgba(232,196,111,.10),transparent 60%),
     radial-gradient(100% 80% at 100% 100%,rgba(200,70,61,.10),transparent 60%),
@@ -184,9 +184,9 @@ h1{font-family:Lalezar,cursive;margin:0}
 .rgn{cursor:default}
 .rgn.can{cursor:pointer}
 .rgn.can:active{opacity:.85}
-.rgn-n{font-family:'IBM Plex Sans Arabic',sans-serif;font-size:9.5px;font-weight:700;fill:#FFF3DC;paint-order:stroke;stroke:rgba(20,10,4,.55);stroke-width:2.4px}
+.rgn-n{font-family:IBM Plex Sans Arabic,sans-serif;font-size:14px;font-weight:700;fill:#2B1B0C;paint-order:stroke;stroke:rgba(255,246,226,.85);stroke-width:3.6px}
 .rgn-p{font-family:'IBM Plex Sans Arabic',sans-serif;font-size:8px;fill:#F6DA96;paint-order:stroke;stroke:rgba(20,10,4,.5);stroke-width:2px}
-.rgn-h{font-size:7px;fill:#F6DA96}
+.rgn-h{font-size:20px;fill:#FFE9B0;stroke:rgba(20,10,4,.6);stroke-width:2px;paint-order:stroke}
 .share{display:block;width:100%;margin:10px auto 0;padding:13px;border-radius:14px;border:1.5px solid var(--gold);
   background:transparent;color:var(--gold);font-family:inherit;font-size:.95rem;cursor:pointer}
 
@@ -254,12 +254,40 @@ h1{font-family:Lalezar,cursive;margin:0}
 .estfoot{margin-top:10px;display:flex;align-items:center;gap:6px;justify-content:center;flex-wrap:wrap}
 .estpill2{background:#B3352F;color:#FFF3DC;border-radius:99px;padding:2px 9px;font-size:.58rem}
 .estfoot i{font-size:.6rem;color:#7A5A2A;font-style:normal}
+.zoomers{position:absolute;inset-inline-end:14px;top:14px;display:flex;flex-direction:column;gap:6px;z-index:5}
+.zoomers button{width:30px;height:30px;border-radius:8px;border:1px solid rgba(232,196,111,.5);background:rgba(30,17,8,.8);color:#FFE9B0;font-size:1rem;line-height:1;font-family:inherit}
+.zoomers button:active{background:rgba(232,196,111,.3)}
+.map{display:block;width:100%;height:100%;touch-action:none}
+
+.hub{background:radial-gradient(120% 90% at 50% 0%,#3A2210,#1B0F06 70%);border:1px solid rgba(232,196,111,.35);border-radius:14px;padding:8px;display:flex;flex-direction:column;gap:8px}
+.hubtop{display:flex;align-items:center;justify-content:space-between;gap:6px;background:linear-gradient(180deg,#2E1A0B,#1D1006);border:1px solid rgba(232,196,111,.35);border-radius:8px;padding:5px 8px;font-size:.6rem;color:#F3E3C3}
+.ht-r{display:flex;align-items:center;gap:6px}.ht-r .av{font-size:1rem}.ht-r b{color:#FFE9B0;font-size:.7rem}.ht-r i{font-style:normal;color:#C9AE84}
+.ht-l{display:flex;align-items:center;gap:8px;font-size:.55rem;color:#E8C46F}.troph b{color:#FFE9B0}
+.hubhead{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.exitbtn{background:linear-gradient(180deg,#8E2B22,#5E1813);color:#FFE3C9;border:1px solid rgba(232,196,111,.4);border-radius:8px;padding:5px 9px;font:inherit;font-size:.6rem}
+.htitle{display:flex;align-items:center;gap:6px;color:#FFE9B0;font-size:1rem}.htitle b{font-size:1.05rem}
+.hubsub{font-size:.6rem;color:#C9AE84;text-align:center;margin:0}
+.hcards{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hcard{display:flex;flex-direction:column;align-items:center;gap:8px;background:linear-gradient(180deg,#3B2412,#241408);border:1.5px solid rgba(232,196,111,.5);border-radius:10px;padding:10px 6px;font:inherit;color:#FFE9B0;box-shadow:inset 0 1px 0 rgba(255,233,176,.12)}
+.hcard .hic{font-size:1.5rem;line-height:1;display:block;width:34px;height:34px;color:currentColor}.hcard .hic svg{width:34px;height:34px}
+.hcard b{font-size:.72rem}
+.hcard.gold{background:linear-gradient(180deg,#E2A93B,#B9761B);color:#2B1B0C;border-color:#FFE9B0}
+.hcard.blue{background:linear-gradient(180deg,#2F5FA8,#1D3C6E);border-color:#8FB4E8}
+.hcard.orange{background:linear-gradient(180deg,#B76A18,#7C4410);border-color:#E8B45F}
+.hcard.red{background:linear-gradient(180deg,#8E2B22,#5E1813);border-color:#D98C7A}
+.hubrow{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;font-size:.52rem;color:#D9C6A6}
+.hubrow span{background:rgba(255,233,176,.07);border:1px solid rgba(232,196,111,.25);border-radius:99px;padding:3px 7px}
+.hubtools{display:flex;flex-wrap:wrap;gap:5px;align-items:center;justify-content:center;background:linear-gradient(180deg,#2E1A0B,#1D1006);border:1px solid rgba(232,196,111,.3);border-radius:8px;padding:5px}
+.ht-ico{font-size:.85rem}
+.htool{font-size:.52rem;color:#F3E3C3;background:rgba(232,196,111,.12);border:1px solid rgba(232,196,111,.3);border-radius:6px;padding:2px 5px;display:inline-flex;align-items:center;gap:3px}
+.htool em{font-style:normal;background:#B3352F;color:#FFF3DC;border-radius:99px;padding:0 4px;font-size:.5rem}
+.livebtn{background:linear-gradient(180deg,#2E1A0B,#1D1006);border:1px solid rgba(232,196,111,.4);color:#FFE9B0;border-radius:8px;padding:7px;font:inherit;font-size:.65rem}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <div id="modal" hidden></div>
-<script src="egmap.js"></script>
+<script src="worldmap.js"></script>
 <script src="qbank.js"></script>
 <script src="est.js"></script>
 <script src="game.js"></script>

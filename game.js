@@ -9,15 +9,6 @@ const rnd=n=>Math.floor(Math.random()*n);
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]];}return a;};
 
 /* ---------- الصوت ---------- */
-const SFX={sah:['sfx-sah1-04726a37.mp3','sfx-sah2-b2132ca5.mp3','sfx-sah3-b4d2a2c8.mp3','sfx-sah4-8a90b4f6.mp3','sfx-sah5-dfe7a68a.mp3'],
- khatta:['sfx-khatta1-faed83a5.mp3','sfx-khatta2-d875fa53.mp3','sfx-khatta3-dff68bb5.mp3','sfx-khatta4-5704bd48.mp3']};
-const STK={sah:['stk-sah1-6c7928ef.webp','stk-sah2-79700a6e.webp','stk-sah3-b2fb278e.webp'],khatta:['stk-khatta1-d117e894.webp','stk-khatta2-ed69eca1.webp','stk-khatta3-f0c8c113.webp']};
-function playSfx(kind){try{const a=new Audio(SFX[kind][rnd(SFX[kind].length)]);a.volume=.6;a.play().catch(()=>{});}catch(e){}}
-function sticker(kind){
-  const img=el('div','stk');img.innerHTML='<img src="'+STK[kind][rnd(STK[kind].length)]+'" alt="">';
-  document.body.appendChild(img);
-  setTimeout(()=>{img.style.opacity='0';setTimeout(()=>img.remove(),400);},1900);
-}
 let voiceOn=true;
 function say(line){
   if(!voiceOn||!('speechSynthesis' in window))return;
@@ -25,31 +16,26 @@ function say(line){
     speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}
 }
 
-/* ---------- الخريطة: محافظات مصر ---------- */
-const REGIONS=window.EGMAP||[];
-const SEA=['الإسكندرية','بورسعيد','السويس','البحر الأحمر','دمياط','كفر الشيخ'];
-const DESERT=['مطروح','الوادي الجديد','شمال سيناء','جنوب سيناء','أسوان','الأقصر','قنا','سوهاج','المنيا','بني سويف','أسيوط','الفيوم'];
-const CAPITALS={ 'القاهرة':'you', 'الإسكندرية':'a', 'أسيوط':'b' };
+/* ---------- الخريطة: خريطة العالم (Natural Earth) ---------- */
+const REGIONS=window.WORLDMAP||[];
+const CAPITALS={ 'مصر':'you', 'العراق':'a', 'أوروبا الغربية':'b' };
 const NAMES={you:'فارس المعرفة',a:'قائد الروم',b:'قائد الفرس'};
 const COL={you:'#E8C46F',a:'#C8463D',b:'#2F6B8F'};
 let T=[],S={},QB=[],MODE='bot';
 const NAMES2P={you:'اللاعب الأول',a:'اللاعب التاني',b:'قائد الفرس'};
 function nameOf(p){return (MODE==='2p'&&NAMES2P[p])?NAMES2P[p]:NAMES[p];}
-const LABEL_OFF={'كفر الشيخ':[-14,10],'الدقهلية':[16,6],'الغربية':[-10,14],'المنوفية':[12,12],'القليوبية':[-14,-6],'دمياط':[18,-8],'بورسعيد':[20,4],'الإسماعيلية':[14,10],'السويس':[16,4],'الجيزة':[-12,10],'القاهرة':[6,-12],'بني سويف':[-10,8],'الفيوم':[-12,4]};
-function terrainOf(n){
-  if(SEA.indexOf(n)>-1)return 'sea';
-  if(n==='الشرقية'||n==='الدقهلية'||n==='الغربية'||n==='المنوفية'||n==='القليوبية'||n==='البحيرة'||n==='الإسماعيلية'||n==='القاهرة'||n==='الجيزة')return 'green';
-  return 'desert';
-}
+const LABEL_OFF={'مصر':[0,-20],'الشام':[34,4],'العراق':[-6,18],'الحجاز':[12,8],'تركيا':[-18,-12],'فارس':[12,8],'أوروبا الغربية':[0,-10],'أوروبا الشرقية':[8,6],'روسيا':[0,-8],'الصين':[0,-6],'الهند':[0,12],'الجزائر':[0,6],'ليبيا':[0,6],'السودان':[0,8],'أمريكا الشمالية':[0,-8],'أمريكا الجنوبية':[0,8],'أستراليا':[0,8],'اليمن':[22,6],'الخليج':[24,-2],'تونس':[-22,0],'القوقاز':[22,6],'الشمال':[-6,-10],'المغرب':[-14,6],'الحبشة':[14,6],'غرب أفريقيا':[0,6],'وسط أفريقيا':[0,6],'شرق أفريقيا':[10,6],'الجنوب الأفريقي':[0,8],'أفغانستان':[14,4],'وسط آسيا':[0,-4],'اليابان':[18,-6],'جنوب شرق آسيا':[0,10],'المكسيك':[-8,6],'الكاريبي':[14,-6]};
 function newGame(){
   T=REGIONS.map((r,i)=>{
     const cap=CAPITALS[r.n];
-    return {id:i,n:r.n,k:terrainOf(r.n),d:r.d,cx:r.cx,cy:r.cy,adj:r.adj,big:r.big,
+    return {id:i,n:r.n,d:r.d,cx:r.cx,cy:r.cy,adj:r.adj,big:r.big,
       owner:cap||null,castle:!!cap,hits:0,pts:cap?1000:(100+rnd(3)*100)};
   });
   S={round:1,phase:'expand',turn:'you',score:{you:0,a:0,b:0},acts:3,log:[],mode:MODE,
      power:{fifty:1,sage:1,freeze:1},used:0,over:false,qi:0,queue:[]};
   QB=shuffle(window.QBANK||[]);
+  const eg=T.find(t=>t.n==='مصر');
+  VIEW.k=1.55;VIEW.x=Math.round(500-eg.cx*VIEW.k);VIEW.y=Math.round(250-eg.cy*VIEW.k);
 }
 function myLands(p){return T.filter(t=>t.owner===p);}
 function adjacentToOwned(p){
@@ -58,31 +44,60 @@ function adjacentToOwned(p){
   return out;
 }
 function buildLattice(){return null;}
+let VIEW={k:1.55,x:0,y:0},DRAG=null,DRAGGED=false;
 function mapSVG(){
+  const placed=[];
+  const order=T.slice().sort((x,y)=>((y.a||0)-(x.a||0))).map(t=>t.id);
+  const allow={};order.forEach((id,i)=>{allow[id]=true;});
   const cells=T.map(t=>{
     const own=t.owner?COL[t.owner]:null;
     const can=canPick(t);
+    const off=LABEL_OFF[t.n]||[0,0];
+    const want=t.castle||t.big||VIEW.k>1.35;
+    const lx=t.cx+off[0], ly=t.cy+(t.castle?30:6)+off[1];
+    const w=t.n.length*11+10;
+    const box=[lx-w/2,ly-18,lx+w/2,ly+6];
+    const hit=want&&placed.some(b=>!(box[2]<b[0]||box[0]>b[2]||box[3]<b[1]||box[1]>b[3]));
+    if(want&&!hit)placed.push(box);
+    const lbl=want&&!hit;
     return '<g class="rgn'+(can?' can':'')+(t.owner?' own-'+t.owner:'')+'" data-t="'+t.id+'">'
-      + '<path d="'+t.d+'" fill="url(#'+(t.k==='sea'?'tSea':(t.k==='green'?'tGreen':'tDesert'))+')" stroke="rgba(10,5,2,.92)" stroke-width="1.4"/>'
-      + (own?'<path d="'+t.d+'" fill="'+own+'" opacity=".62"/><path d="'+t.d+'" fill="none" stroke="'+own+'" stroke-width="2.4"/>':'')
-      + (can?'<path d="'+t.d+'" fill="#fff" opacity=".07"/>':'')
-      + (t.castle?'<g transform="translate('+t.cx+','+(t.cy-8)+')"><circle r="11" fill="rgba(232,196,111,.18)" stroke="rgba(232,196,111,.5)" stroke-width="1"/><path d="M-7 6V-3l2.3 1.6V-4l2.3 1.6V-4l2.3 1.6V-4l2.3 1.6v8.8z" fill="rgba(26,15,7,.85)" stroke="#FFE9B0" stroke-width="1.4" stroke-linejoin="round"/><path d="M-8.5 6h17" stroke="#FFE9B0" stroke-width="1.4"/></g>':'')
-      + (t.big||t.castle?'<text class="rgn-n" x="'+(t.cx+((LABEL_OFF[t.n]||[0,0])[0]))+'" y="'+(t.cy+(t.castle?20:4)+((LABEL_OFF[t.n]||[0,0])[1]))+'">'+t.n+'</text>':'<circle cx="'+t.cx+'" cy="'+t.cy+'" r="1.6" fill="#FFE9B0" opacity=".85"/>')
-      + (t.castle?'<text class="rgn-h" x="'+t.cx+'" y="'+(t.cy+24)+'">'+('●'.repeat(t.hits||0))+'</text>':'')
+      + '<path d="'+t.d+'" fill="url(#pLand)" stroke="#5B3A18" stroke-width="2"/>'
+      + (own?'<path d="'+t.d+'" fill="'+own+'" opacity=".55"/><path d="'+t.d+'" fill="none" stroke="'+own+'" stroke-width="3"/>':'')
+      + (can?'<path d="'+t.d+'" fill="#fff" opacity=".10"/>':'')
+      + (t.castle?'<g transform="translate('+t.cx+','+(t.cy-18)+')"><circle r="20" fill="rgba(232,196,111,.25)" stroke="rgba(232,196,111,.7)" stroke-width="2"/><path d="M-9 11V-7h5v4h4v-4h5v4h4v-4h5V11z" fill="#2B1B0C" stroke="#FFE9B0" stroke-width="1.8" stroke-linejoin="round"/><rect x="-2.5" y="3" width="5" height="8" fill="#FFE9B0"/></g>':'')
+      + (lbl?'<text class="rgn-n" x="'+lx+'" y="'+ly+'">'+t.n+'</text>':'<circle cx="'+t.cx+'" cy="'+t.cy+'" r="3.4" fill="#FFE9B0" stroke="#5B3A18" stroke-width="1.6"/>')
+      + (t.castle?'<text class="rgn-h" x="'+t.cx+'" y="'+(t.cy+44)+'">'+('●'.repeat(t.hits||0))+'</text>':'')
       + '</g>';
   }).join('');
-  const HH=(window.EGH||430);
-  return '<svg class="map" viewBox="0 0 340 '+HH+'" preserveAspectRatio="xMidYMid meet">'
+  return '<svg class="map" id="mapsvg" viewBox="0 0 1000 500" preserveAspectRatio="xMidYMid slice">'
    + '<defs>'
-   + '<linearGradient id="tDesert" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8A6A32"/><stop offset="1" stop-color="#5B4520"/></linearGradient>'
-   + '<linearGradient id="tGreen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3A6A40"/><stop offset="1" stop-color="#22402A"/></linearGradient>'
-   + '<linearGradient id="tSea" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2A6580"/><stop offset="1" stop-color="#15384C"/></linearGradient>'
+   + '<linearGradient id="pLand" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E9D5AB"/><stop offset="1" stop-color="#CDB183"/></linearGradient>'
+   + '<linearGradient id="pSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B4A5E"/><stop offset="1" stop-color="#0F2E3C"/></linearGradient>'
    + '</defs>'
-   + '<rect x="0" y="0" width="340" height="'+HH+'" rx="16" fill="#1B0F06"/>'
-   + '<g opacity=".18" stroke="#E8C46F" stroke-width="1" fill="none">'
-   +   '<path d="M0 40h340M0 90h340M0 140h340M0 190h340M0 240h340M0 290h340M0 340h340M0 390h340"/>'
-   + '</g>'
-   + cells + '</svg>';
+   + '<rect x="0" y="0" width="1000" height="500" fill="url(#pSea)"/>'
+   + '<g id="mg">'+cells+'</g></svg>';
+}
+function bindMap(){
+  const svg=$('#mapsvg'),g=$('#mg');if(!svg||!g)return;
+  const apply=()=>{
+    const mx=Math.max(0,1000*VIEW.k-1000),my=Math.max(0,500*VIEW.k-500);
+    VIEW.x=Math.min(0,Math.max(-mx,VIEW.x));VIEW.y=Math.min(0,Math.max(-my,VIEW.y));
+    g.setAttribute('transform','translate('+VIEW.x+' '+VIEW.y+') scale('+VIEW.k+')');
+  };
+  apply();
+  const zi=$('#zin'),zo=$('#zout');
+  if(zi)zi.onclick=()=>{VIEW.k=Math.min(5,+(VIEW.k*1.6).toFixed(2));render();};
+  if(zo)zo.onclick=()=>{VIEW.k=Math.max(1,+(VIEW.k/1.6).toFixed(2));if(VIEW.k<=1){VIEW.x=0;VIEW.y=0;}render();};
+  svg.addEventListener('pointerdown',e=>{DRAG={x:e.clientX,y:e.clientY,ox:VIEW.x,oy:VIEW.y};DRAGGED=false;});
+  svg.addEventListener('pointermove',e=>{
+    if(!DRAG)return;
+    const r=svg.getBoundingClientRect(),sc=1000/r.width;
+    const dx=(e.clientX-DRAG.x)*sc,dy=(e.clientY-DRAG.y)*sc;
+    if(Math.abs(e.clientX-DRAG.x)+Math.abs(e.clientY-DRAG.y)>7)DRAGGED=true;
+    VIEW.x=DRAG.ox+dx;VIEW.y=DRAG.oy+dy;apply();
+  });
+  const up=()=>{DRAG=null;};
+  svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);svg.addEventListener('pointerleave',up);
 }
 
 /* ---------- الأسئلة ---------- */
@@ -173,8 +188,6 @@ function resolve(i){
     (ok?'<b>إجابة صح!</b> ':'<b>الإجابة الصح: '+['أ','ب','جـ','د'][QA.q.c]+'</b> ')+
     '<span>'+(QA.q.a||'')+'</span>'+
     (QA.q.e?'<i>'+QA.q.e+'</i>':'')));
-  sticker(ok?'sah':'khatta');
-  playSfx(ok?'sah':'khatta');
   if(ok)say(pickPraise());else say('مش مشكلة، الجواب الصح اتوضح قدامك');
   const btn=el('button','nextbtn',QA.mode==='attack'?'كمّل المعركة':'كمّل');
   btn.onclick=()=>{const cb=QA.cb;const res=ok;QA=null;const m=$('#modal');m.hidden=true;m.innerHTML='';cb(res);};
@@ -213,8 +226,7 @@ function render(){
    + '</header>'
    + '<div class="phasebar"><span>'+(S.phase==='expand'?'مرحلة التوسّع':'مرحلة الهجوم')+'</span><b>الجولة '+ar(S.round)+'</b></div>'
    + '<div class="powers">'+pwr+'</div>'
-   + '<div class="mapwrap">'+mapSVG()
-   +   '<div class="legend"><span class="lg"><i class="sw sea"></i>بحر</span><span class="lg"><i class="sw green"></i>دلتا ووادي</span><span class="lg"><i class="sw desert"></i>صحراء</span>'
+   + '<div class="mapwrap"><div class="zoomers"><button id="zin">+</button><button id="zout">−</button></div>'+mapSVG()
    +   '<span class="lg"><i class="sw own" style="background:'+COL.you+'"></i>أنت</span><span class="lg"><i class="sw own" style="background:'+COL.a+'"></i>الروم</span><span class="lg"><i class="sw own" style="background:'+COL.b+'"></i>الفرس</span></div>'
    + '</div>'
    + '<div class="scores">'
@@ -222,7 +234,8 @@ function render(){
    + '</div>'
    + '<div class="log" id="log">'+S.log.slice(-3).map(l=>'<p>'+l+'</p>').join('')+'</div>'
    + '<p class="hint">'+((MODE==='2p')?('دور '+nameOf(S.turn)+' — '):'')+(S.phase==='expand'?'دوس على أرض فاضية واجاوب صح عشان تضمها':'دوس على إقليم تابع للخصم وهاجمه — القلعة بتقع بعد ٣ إجابات صح')+'</p>';
-  document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>pick(+b.dataset.t));
+  document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{if(DRAGGED){DRAGGED=false;return;}pick(+b.dataset.t);});
+  bindMap();
   $('#snd').onclick=()=>{voiceOn=!voiceOn;if(!voiceOn&&window.speechSynthesis)speechSynthesis.cancel();render();};
   paintPower();
 }
@@ -313,7 +326,6 @@ function endScreen(win){
   const place=rank.indexOf('you')+1;
   const medal=win?['الأول','التاني','التالت'][place-1]:'خسارة';
   say(win?'مبروك، كسبت المعركة، أنت فارس المعرفة':'انتهت المعركة، حاول تاني وتقدر تكسب');
-  sticker(win?'sah':'khatta');playSfx(win?'sah':'khatta');
   $('#app').innerHTML='<div class="end '+(win?'win':'lose')+'">'
    + '<div class="medal">'+medal+'</div>'
    + '<h1>'+(win?'كسبت المعركة!':'خسرت الجولة')+'</h1>'
@@ -410,7 +422,6 @@ function finishEst(){
     }
     const w=$('#estwho');
     if(i===0&&w)w.textContent='الأسبقية: '+nameOf(p)+' — الرقم الصحيح '+ar(q.a)+' '+q.u;
-    if(i>0)playSfx('sah');
   },500+i*620));
   setTimeout(()=>{
     const ov=$('#estov');if(ov)ov.remove();
@@ -426,25 +437,44 @@ function beginPlay(winner){
   setTimeout(()=>{botTurn(winner,()=>{S.turn='you';render();});},700);
 }
 
+const ICO={
+castle:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 21V8l3 2V7l3 2V7l3 2V7l3 2V7l3 2v13z"/><path d="M10 21v-5h4v5"/></svg>',
+store:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 8h18l-2-4H5z"/><path d="M4 8v12h16V8"/><path d="M9 20v-6h6v6"/></svg>',
+sword:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 4l9 9M13 4L4 13M14 14l6 6M18 20l2-2M20 18l-2 2"/><path d="M15 15l5-5"/></svg>',
+cup:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 5H4v2a3 3 0 0 0 3 3M17 5h3v2a3 3 0 0 1-3 3"/><path d="M12 14v4M8 21h8"/></svg>',
+medal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="15" r="5"/><path d="M9 10L6 3M15 10l3-7"/></svg>',
+flag:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M6 21V4h11l-2 4 2 4H6"/></svg>'
+};
 function menu(){
-  $('#app').innerHTML='<div class="menu">'
-   + '<div class="crest"><svg viewBox="0 0 24 24" width="64" height="64" fill="none" stroke="#E8C46F" stroke-width="1.6" stroke-linecap="round"><path d="M4 4l10 10M14 4L4 14M16 18l4 4M20 18l-4 4"/></svg></div>'
-   + '<h1>سيف المعرفة</h1>'
-   + '<p class="sub">حرب العقول وغزو الأقاليم — أسئلة تالتة إعدادي</p>'
-   + '<div class="mcards">'
-   +   '<div class="mcard"><span class="mic i1"></span><b>مرحلة التوسّع</b><i>جاوب صح وضم الأراضي الفاضية</i></div>'
-   +   '<div class="mcard"><span class="mic i2"></span><b>مرحلة الهجوم</b><i>هاجم أقاليم الخصم في ١٥ ثانية</i></div>'
-   +   '<div class="mcard"><span class="mic i3"></span><b>حصار القلاع</b><i>٣ إجابات صح تسقط القلعة</i></div>'
-   + '</div>'
-   + '<div class="modes"><button class="mode on" id="mBot">ضد البوت</button><button class="mode" id="m2p">لاعبين على نفس التليفون</button></div>'
-   + '<button class="play" id="start">ابدأ المعركة</button>'
-   + '<p class="tiny">'+ar((window.QBANK||[]).length)+' سؤال من نماذج تالتة إعدادي · '+ar((window.ESTBANK||[]).length)+' سؤال تقديري موثّق</p>'
+  const pw=[['الرماة','٦','🏹'],['تجديد','٤','⚙️'],['المنظار','٥','🔭'],['مناورة','٢','🪄'],['المدفع','٥','💣']];
+  $('#app').innerHTML=''
+   + '<div class="hub">'
+   +   '<div class="hubtop">'
+   +     '<div class="ht-r"><span class="av">🛡️</span><b>فارس المعرفة</b><i>المستوى <em>٢٣</em></i></div>'
+   +     '<div class="ht-l"><span class="ars">🏰 ترسانة الملوك والفتوحات 👑</span><span class="troph">👑 <b>٣</b> · 🏆 <b>١</b></span></div>'
+   +   '</div>'
+   +   '<div class="hubhead"><button class="exitbtn">خروج من اللعبة</button><div class="htitle"><span>♪</span><b>سيف المعرفة</b><span>🎙</span></div></div>'
+   +   '<p class="hubsub">لعبة فردية: تحدّ قادة الكمبيوتر في المعرفة والاستراتيجية</p>'
+   +   '<div class="hcards">'
+   +     '<button class="hcard" data-go="castle"><span class="hic">'+ICO.castle+'</span><b>قلعتي</b></button>'
+   +     '<button class="hcard" data-go="store"><span class="hic">'+ICO.store+'</span><b>المتجر</b></button>'
+   +     '<button class="hcard gold" data-go="play"><span class="hic">'+ICO.sword+'</span><b>إبدأ المعركة</b></button>'
+   +     '<button class="hcard blue" data-go="hall"><span class="hic">'+ICO.cup+'</span><b>الرواق</b></button>'
+   +     '<button class="hcard orange" data-go="rank"><span class="hic">'+ICO.medal+'</span><b>الترتيب</b></button>'
+   +     '<button class="hcard red" data-go="clan"><span class="hic">'+ICO.flag+'</span><b>عشيرة</b></button>'
+   +   '</div>'
+   +   '<div class="hubrow"><span>❓ المساعدة</span><span>⚙️ الإعدادات</span><span>👥 منذ الأصدقاء</span><span>🎯 مهمات ٢</span><span>🗂️ الأسئلة المستضافة</span></div>'
+   +   '<div class="hubtools"><span class="ht-ico">📜</span><span class="ht-ico">✂️</span><span class="ht-ico">💎</span><span class="ht-ico">👑</span><span class="ht-ico">🛡️</span>'
+   +     pw.map(p=>'<span class="htool"><em>'+p[1]+'</em> '+p[0]+' '+p[2]+'</span>').join('')
+   +   '</div>'
+   +   '<button class="livebtn">بيت المعركة المباشر</button>'
    + '</div>';
-  const mB=$('#mBot'),m2=$('#m2p');
-  const paint=()=>{mB.classList.toggle('on',MODE==='bot');m2.classList.toggle('on',MODE==='2p');};
-  mB.onclick=()=>{MODE='bot';paint();};
-  m2.onclick=()=>{MODE='2p';paint();};
-  $('#start').onclick=()=>{newGame();showEstimation();};
+  document.querySelectorAll('.hcard').forEach(b=>b.onclick=()=>{
+    const go=b.dataset.go;
+    if(go==='play'){newGame();showEstimation();return;}
+    toast({castle:'قلعتك في مصر — قوتها ٣ حصون',store:'المتجر: الأدوات تُشترى بالذهب',hall:'الرواق: أوسمة وبطولات',rank:'الترتيب: أفضل اللاعبين',clan:'العشيرة: انضم لفرسان المعرفة'}[go]);
+  });
 }
+
 document.addEventListener('DOMContentLoaded',menu);
 })();
