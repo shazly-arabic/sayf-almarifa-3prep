@@ -27,10 +27,10 @@ function say(line){
 
 /* ---------- الخريطة ---------- */
 const LANDS=[
- {id:0,n:'سيناء',e:'🏜️'},{id:1,n:'الدلتا',e:'🌾'},{id:2,n:'الإسكندرية',e:'⚓'},
- {id:3,n:'الصعيد',e:'🏞️'},{id:4,n:'الواحات',e:'🌴'},{id:5,n:'البحر الأحمر',e:'🐠'},
- {id:6,n:'النوبة',e:'🛕'},{id:7,n:'الفيوم',e:'🌿'},{id:8,n:'القناة',e:'🚢'},
- {id:9,n:'مطروح',e:'🐪'},{id:10,n:'أسيوط',e:'🏛️'},{id:11,n:'أسوان',e:'⛵'}
+ {id:0,n:'سيناء',k:'desert'},{id:1,n:'الدلتا',k:'green'},{id:2,n:'الإسكندرية',k:'sea'},
+ {id:3,n:'الصعيد',k:'green'},{id:4,n:'الواحات',k:'desert'},{id:5,n:'البحر الأحمر',k:'sea'},
+ {id:6,n:'النوبة',k:'desert'},{id:7,n:'الفيوم',k:'green'},{id:8,n:'القناة',k:'sea'},
+ {id:9,n:'مطروح',k:'desert'},{id:10,n:'أسيوط',k:'green'},{id:11,n:'أسوان',k:'sea'}
 ];
 const CASTLES=[
  {id:100,n:'قلعة الروم',e:'🏰',owner:'a',hits:0},
@@ -43,13 +43,15 @@ const COL={you:'#E8C46F',a:'#C8463D',b:'#2F6B8F'};
 let T=[];  // territories
 function newGame(){
   T=[];
-  LANDS.forEach(l=>T.push({id:l.id,n:l.n,e:l.e,owner:null,castle:false,pts:100+rnd(3)*100}));
-  CASTLES.forEach(c=>T.push({id:c.id,n:c.n,e:c.e,owner:c.owner,castle:true,hits:0,pts:1000}));
-  S={round:1,phase:'expand',turn:'you',score:{you:0,a:0,b:0},acts:3,log:[],
+  LANDS.forEach(l=>T.push({id:l.id,n:l.n,k:l.k,owner:null,castle:false,pts:100+rnd(3)*100}));
+  CASTLES.forEach(c=>T.push({id:c.id,n:c.n,k:'castle',owner:c.owner,castle:true,hits:0,pts:1000}));
+  S={round:1,phase:'expand',turn:'you',score:{you:0,a:0,b:0},acts:3,log:[],mode:MODE,
      power:{fifty:1,sage:1,freeze:1},used:0,over:false,qi:0,queue:[]};
   QB=shuffle(window.QBANK||[]);
 }
-let S={},QB=[];
+let S={},QB=[],MODE='bot';
+const NAMES2P={you:'اللاعب الأول',a:'اللاعب التاني',b:'قائد الفرس'};
+function nameOf(p){return (MODE==='2p'&&NAMES2P[p])?NAMES2P[p]:NAMES[p];}
 
 /* ---------- الأسئلة ---------- */
 function nextQ(){
@@ -165,7 +167,7 @@ function neighbors(terr){
 function render(){
   const map=T.map(t=>{
     const own=t.owner?NAMES[t.owner]:'أرض محتلة';
-    const cls='terr'+(t.castle?' castle':'')+(t.owner?' own-'+t.owner:'')+(!t.owner&&S.phase==='expand'?' open':'');
+    const cls='terr k-'+(t.k||'desert')+(t.castle?' castle':'')+(t.owner?' own-'+t.owner:'')+(!t.owner&&S.phase==='expand'?' open':'');
     const hits=t.castle&&t.hits?'<span class="hits">'+'●'.repeat(t.hits)+'</span>':'';
     return '<button class="'+cls+'" data-t="'+t.id+'" '+(canPick(t)?'':'disabled')+'>'
       + '<span class="tn">'+t.n+'</span>'
@@ -177,20 +179,21 @@ function render(){
     const lbl={fifty:'٥٠:٥٠',sage:'استشارة الحكيم',freeze:'تجميد الوقت'}[k];
     return '<span class="pwchip'+(S.power[k]?'':' used')+'">'+lbl+(S.power[k]?' · متاح':' · خلص')+'</span>';
   }).join('');
-  const pbox=(p)=>'<div class="pbox'+(S.turn===p?' turn':'')+'" style="--c:'+COL[p]+'"><b>'+ar(S.score[p])+'</b><i>'+NAMES[p].replace('فارس المعرفة','أنت')+'</i></div>';
+  const shown=(MODE==='2p')?['you','a']:['you','a','b'];
+  const pbox=(p)=>'<div class="pbox'+(S.turn===p?' turn':'')+'" style="--c:'+COL[p]+'"><b>'+ar(S.score[p])+'</b><i>'+nameOf(p).replace('فارس المعرفة','أنت')+'</i></div>';
   $('#app').innerHTML=''
    + '<header class="hud">'
    +   '<button class="sound" id="snd">'+(voiceOn?'🔊':'🔇')+'</button>'
-   +   pbox('you')+pbox('a')+pbox('b')
+   +   shown.map(pbox).join('')
    + '</header>'
    + '<div class="phasebar"><span>'+(S.phase==='expand'?'مرحلة التوسّع':'مرحلة الهجوم')+'</span><b>الجولة '+ar(S.round)+'</b></div>'
    + '<div class="powers">'+pwr+'</div>'
-   + '<div class="board">'+map+'</div>'
+   + '<div class="mapwrap"><div class="board">'+map+'</div></div>'
    + '<div class="scores">'
-   +   ['you','a','b'].map(p=>'<span class="sc" style="--c:'+COL[p]+'"><b>'+NAMES[p]+'</b><i>'+ar(S.score[p])+' نقطة</i></span>').join('')
+   +   shown.map(p=>'<span class="sc" style="--c:'+COL[p]+'"><b>'+nameOf(p)+'</b><i>'+ar(S.score[p])+' نقطة</i></span>').join('')
    + '</div>'
    + '<div class="log" id="log">'+S.log.slice(-3).map(l=>'<p>'+l+'</p>').join('')+'</div>'
-   + '<p class="hint">'+(S.phase==='expand'?'دوس على أرض فاضية واجاوب صح عشان تضمها':'دوس على إقليم تابع للخصم وهاجمه — القلعة بتقع بعد ٣ إجابات صح')+'</p>';
+   + '<p class="hint">'+((MODE==='2p')?('دور '+nameOf(S.turn)+' — '):'')+(S.phase==='expand'?'دوس على أرض فاضية واجاوب صح عشان تضمها':'دوس على إقليم تابع للخصم وهاجمه — القلعة بتقع بعد ٣ إجابات صح')+'</p>';
   document.querySelectorAll('.terr').forEach(b=>b.onclick=()=>pick(+b.dataset.t));
   $('#snd').onclick=()=>{voiceOn=!voiceOn;if(!voiceOn&&window.speechSynthesis)speechSynthesis.cancel();render();};
   paintPower();
@@ -200,27 +203,29 @@ function paintPower(){
   ['fifty','sage','freeze'].forEach((k,i)=>{if(chips[i])chips[i].classList.toggle('used',!S.power[k]);});
 }
 function canPick(t){
-  if(S.over||S.turn!=='you')return false;
+  if(S.over)return false;
+  if(S.turn!=='you' && !(MODE==='2p' && S.turn==='a'))return false;
   if(S.phase==='expand')return !t.owner;
   return t.owner&&t.owner!=='you';
 }
 function pick(id){
   const t=T.find(x=>x.id===id);
   if(!canPick(t))return;
+  const me=S.turn;
   const mode=S.phase==='expand'?'expand':'attack';
   askQuestion(mode,t,(ok)=>{
     if(ok){
       if(t.castle){
         t.hits=(t.hits||0)+1;
-        S.score.you+=300;
-        log('ضربت '+t.n+' — ضربة '+ar(t.hits)+' من ٣');
-        if(t.hits>=3){t.owner='you';t.hits=0;S.score.you+=1000;log('سقطت '+t.n+'! ضميتها لإمبراطوريتك');say('سقطت القلعة، إمبراطوريتك بتكبر');}
+        S.score[me]+=300;
+        log(nameOf(me)+' ضرب '+t.n+' — ضربة '+ar(t.hits)+' من ٣');
+        if(t.hits>=3){t.owner=me;t.hits=0;S.score[me]+=1000;log('سقطت '+t.n+'! ضمها '+nameOf(me));say('سقطت القلعة');}
       }else{
-        t.owner='you';S.score.you+=t.pts;
-        log('ضميت '+t.n+' (+'+ar(t.pts)+' نقطة)');
+        t.owner=me;S.score[me]+=t.pts;
+        log(nameOf(me)+' ضم '+t.n+' (+'+ar(t.pts)+' نقطة)');
       }
     }else{
-      log('فلتت منك '+t.n);
+      log('فلتت '+t.n+' من '+nameOf(me));
     }
     afterPlayer();
   });
@@ -230,6 +235,12 @@ function log(t){S.log.push(t);}
 function afterPlayer(){
   render();
   if(checkEnd())return;
+  if(MODE==='2p'){
+    if(S.turn==='you'){S.turn='a';render();return;}
+    S.turn='you';S.round++;
+    if(S.phase==='expand'&&S.round>2){S.phase='attack';log('بدأت مرحلة الهجوم');}
+    render();checkEnd();return;
+  }
   S.turn='a';render();
   setTimeout(()=>botTurn('a',()=>{S.turn='b';render();setTimeout(()=>botTurn('b',()=>{
     S.turn='you';S.round++;
@@ -280,7 +291,7 @@ function endScreen(win){
    + '<div class="medal">'+medal+'</div>'
    + '<h1>'+(win?'كسبت المعركة!':'خسرت الجولة')+'</h1>'
    + '<p class="end-sub">'+(win?'إمبراطوريتك بقت الأكبر في المنطقة':'الخصم كان أسرع… جرّب تاني')+'</p>'
-   + '<div class="end-rows">'+['you','a','b'].map(p=>'<div class="end-row"><span style="color:'+COL[p]+'">'+NAMES[p]+'</span><b>'+ar(S.score[p])+' نقطة</b></div>').join('')+'</div>'
+   + '<div class="end-rows">'+(MODE==='2p'?['you','a']:['you','a','b']).map(p=>'<div class="end-row"><span style="color:'+COL[p]+'">'+nameOf(p)+'</span><b>'+ar(S.score[p])+' نقطة</b></div>').join('')+'</div>'
    + '<p class="end-note">'+ar(T.filter(t=>t.owner==='you').length)+' إقليم · لعبت '+ar(S.round)+' جولة · مجموعك '+ar(S.score.you)+' نقطة</p>'
    + '<button class="play" id="again">العب تاني</button></div>';
   $('#again').onclick=()=>{newGame();render();};
@@ -297,9 +308,14 @@ function menu(){
    +   '<div class="mcard"><span class="mic i2"></span><b>مرحلة الهجوم</b><i>هاجم أقاليم الخصم في ١٥ ثانية</i></div>'
    +   '<div class="mcard"><span class="mic i3"></span><b>حصار القلاع</b><i>٣ إجابات صح تسقط القلعة</i></div>'
    + '</div>'
+   + '<div class="modes"><button class="mode on" id="mBot">ضد البوت</button><button class="mode" id="m2p">لاعبين على نفس التليفون</button></div>'
    + '<button class="play" id="start">ابدأ المعركة</button>'
    + '<p class="tiny">'+ar((window.QBANK||[]).length)+' سؤال من نماذج تالتة إعدادي · إجاباتها النموذجية من البنك</p>'
    + '</div>';
+  const mB=$('#mBot'),m2=$('#m2p');
+  const paint=()=>{mB.classList.toggle('on',MODE==='bot');m2.classList.toggle('on',MODE==='2p');};
+  mB.onclick=()=>{MODE='bot';paint();};
+  m2.onclick=()=>{MODE='2p';paint();};
   $('#start').onclick=()=>{newGame();render();say('ابدأ المعركة، ووريهم قوتك');};
 }
 document.addEventListener('DOMContentLoaded',menu);
