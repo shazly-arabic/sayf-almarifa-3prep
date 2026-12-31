@@ -292,8 +292,8 @@ window.showAttack=function(id){
     + '<div class="pq"><h3>'+q.q+'</h3></div>'+rope()
     + '<div class="pest">'+opts(q)
     + '<div class="pfoot2">'
-    +   '<span class="pchip blue">🛡️ المهاجم: '+nameOf(me)+'</span>'
-    +   '<span class="pchip '+(owner==='b'?'green':(owner==='you'?'blue':'red'))+'">🏰 المدافع: '+(owner?nameOf(owner):'أرض مفتوحة')+'</span>'
+    +   '<span class="pchip blue">المهاجم: '+nameOf(me)+'</span>'
+    +   '<span class="pchip '+(owner==='b'?'green':(owner==='you'?'blue':'red'))+'">المدافع: '+(owner?nameOf(owner):'أرض مفتوحة')+'</span>'
     + '</div></div>',
     'المرحلة 3: الهجوم — أجب صح تهدم حصن من القلعة',15);
   document.querySelectorAll('.popt').forEach(b=>b.onclick=()=>{
@@ -355,10 +355,11 @@ window.showResult=function(r){
     + '<div class="pq"><h3 class="pwin">'+title+'</h3></div>'
     + '<div class="pest">'
     +  '<div class="presall">'+row('you','blue')+row('a','red')+row('b','green')+'</div>'
-    +  '<div class="pfoot2"><span class="pchip '+cls+'">🏰 القلعة: '+(r.captured?'سقطت':'صامدة')+'</span>'
+    +  '<div class="pfoot2"><span class="pchip '+cls+'">القلعة: '+(r.captured?'سقطت':'صامدة')+'</span>'
     +    '<button class="psub" id="pnext">الجولة التالية</button></div>'
     + '</div>',
     'المرحلة 5: النتيجة — ملكية الأقاليم اتغيّرت',20);
+  const _pp=document.querySelector('.parch'); if(_pp)_pp.classList.add('res-'+cls);
   const nx=document.querySelector('#pnext');
   if(nx)nx.onclick=()=>{ const S=gs(); if(S&&S.round!=null)S.round++; try{ window.showMap('you'); }catch(e){} };
 };
@@ -390,7 +391,6 @@ window.showPanel=function(kind){
       'الردهة — '+P.t,20)
    + '<div class="estov" id="estov"><div class="parch">'
    + head(P.t,P.sub,P.ico)
-   + '<div class="pq"><h3>'+P.t+'</h3></div>'
    + '<div class="pest"><div class="plist2">'
    + P.rows.map(r=>'<div class="prow2"><span class="pico">'+r[0]+'</span><span class="plab">'+r[1]+'</span>'
        +'<span class="pvl">'+r[2]+'</span></div>').join('')
