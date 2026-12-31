@@ -35,6 +35,7 @@ const COL={you:'#E8C46F',a:'#C8463D',b:'#2F6B8F'};
 let T=[],S={},QB=[],MODE='bot';
 const NAMES2P={you:'اللاعب الأول',a:'اللاعب التاني',b:'قائد الفرس'};
 function nameOf(p){return (MODE==='2p'&&NAMES2P[p])?NAMES2P[p]:NAMES[p];}
+const LABEL_OFF={'كفر الشيخ':[-14,10],'الدقهلية':[16,6],'الغربية':[-10,14],'المنوفية':[12,12],'القليوبية':[-14,-6],'دمياط':[18,-8],'بورسعيد':[20,4],'الإسماعيلية':[14,10],'السويس':[16,4],'الجيزة':[-12,10],'القاهرة':[6,-12],'بني سويف':[-10,8],'الفيوم':[-12,4]};
 function terrainOf(n){
   if(SEA.indexOf(n)>-1)return 'sea';
   if(n==='الشرقية'||n==='الدقهلية'||n==='الغربية'||n==='المنوفية'||n==='القليوبية'||n==='البحيرة'||n==='الإسماعيلية'||n==='القاهرة'||n==='الجيزة')return 'green';
@@ -62,11 +63,11 @@ function mapSVG(){
     const own=t.owner?COL[t.owner]:null;
     const can=canPick(t);
     return '<g class="rgn'+(can?' can':'')+(t.owner?' own-'+t.owner:'')+'" data-t="'+t.id+'">'
-      + '<path d="'+t.d+'" fill="url(#'+(t.k==='sea'?'tSea':(t.k==='green'?'tGreen':'tDesert'))+')" stroke="rgba(18,10,4,.7)" stroke-width="1.1"/>'
-      + (own?'<path d="'+t.d+'" fill="'+own+'" opacity=".42"/><path d="'+t.d+'" fill="none" stroke="'+own+'" stroke-width="1.8"/>':'')
+      + '<path d="'+t.d+'" fill="url(#'+(t.k==='sea'?'tSea':(t.k==='green'?'tGreen':'tDesert'))+')" stroke="rgba(10,5,2,.92)" stroke-width="1.4"/>'
+      + (own?'<path d="'+t.d+'" fill="'+own+'" opacity=".62"/><path d="'+t.d+'" fill="none" stroke="'+own+'" stroke-width="2.4"/>':'')
       + (can?'<path d="'+t.d+'" fill="#fff" opacity=".07"/>':'')
-      + (t.castle?'<g transform="translate('+t.cx+','+(t.cy-6)+')"><path d="M-6 5V-2l2 1.4V-3l2 1.4V-3l2 1.4V-3l2 1.4v8z" fill="none" stroke="#FFE9B0" stroke-width="1.2" stroke-linejoin="round"/><path d="M-7.5 5h15" stroke="#FFE9B0" stroke-width="1.2"/></g>':'')
-      + (t.big||t.castle?'<text class="rgn-n" x="'+t.cx+'" y="'+(t.cy+(t.castle?16:4))+'">'+t.n+'</text>':'<circle cx="'+t.cx+'" cy="'+t.cy+'" r="1.6" fill="#FFE9B0" opacity=".85"/>')
+      + (t.castle?'<g transform="translate('+t.cx+','+(t.cy-8)+')"><circle r="11" fill="rgba(232,196,111,.18)" stroke="rgba(232,196,111,.5)" stroke-width="1"/><path d="M-7 6V-3l2.3 1.6V-4l2.3 1.6V-4l2.3 1.6V-4l2.3 1.6v8.8z" fill="rgba(26,15,7,.85)" stroke="#FFE9B0" stroke-width="1.4" stroke-linejoin="round"/><path d="M-8.5 6h17" stroke="#FFE9B0" stroke-width="1.4"/></g>':'')
+      + (t.big||t.castle?'<text class="rgn-n" x="'+(t.cx+((LABEL_OFF[t.n]||[0,0])[0]))+'" y="'+(t.cy+(t.castle?20:4)+((LABEL_OFF[t.n]||[0,0])[1]))+'">'+t.n+'</text>':'<circle cx="'+t.cx+'" cy="'+t.cy+'" r="1.6" fill="#FFE9B0" opacity=".85"/>')
       + (t.castle?'<text class="rgn-h" x="'+t.cx+'" y="'+(t.cy+24)+'">'+('●'.repeat(t.hits||0))+'</text>':'')
       + '</g>';
   }).join('');
@@ -209,7 +210,10 @@ function render(){
    + '</header>'
    + '<div class="phasebar"><span>'+(S.phase==='expand'?'مرحلة التوسّع':'مرحلة الهجوم')+'</span><b>الجولة '+ar(S.round)+'</b></div>'
    + '<div class="powers">'+pwr+'</div>'
-   + '<div class="mapwrap">'+mapSVG()+'</div>'
+   + '<div class="mapwrap">'+mapSVG()
+   +   '<div class="legend"><span class="lg"><i class="sw sea"></i>بحر</span><span class="lg"><i class="sw green"></i>دلتا ووادي</span><span class="lg"><i class="sw desert"></i>صحراء</span>'
+   +   '<span class="lg"><i class="sw own" style="background:'+COL.you+'"></i>أنت</span><span class="lg"><i class="sw own" style="background:'+COL.a+'"></i>الروم</span><span class="lg"><i class="sw own" style="background:'+COL.b+'"></i>الفرس</span></div>'
+   + '</div>'
    + '<div class="scores">'
    +   shown.map(p=>'<span class="sc" style="--c:'+COL[p]+'"><b>'+nameOf(p)+'</b><i>'+ar(S.score[p])+' نقطة</i></span>').join('')
    + '</div>'
